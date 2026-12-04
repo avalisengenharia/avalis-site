@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-cor.png';
+import Icon from './Icon.astro';
+import { SITE, linkWhatsapp, whatsappOk } from '../data/site.mjs';
+const { pathname } = Astro.props;
+const links = [
+  { href: '/servicos/', nome: 'Serviços' },
+  { href: '/para-advogados/', nome: 'Para advogados' },
+  { href: '/sobre/', nome: 'Sobre' },
+  { href: '/contato/', nome: 'Contato' },
+];
+const atual = (href: string) => (pathname === href || (href !== '/' && pathname.startsWith(href)) ? 'page' : undefined);
+---
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="/" aria-label={`${SITE.nomeCompleto} - página inicial`}>
+      <Image src={logo} alt={SITE.nomeCompleto} height={144} loading="eager" fetchpriority="high" widths={[144, 288]} sizes="144px" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <Icon nome="menu" />
+      <span class="sr-only">Abrir menu</span>
+    </button>
+    <nav class="nav" id="menu-principal" data-open="false" aria-label="Principal">
+      {links.map((l) => <a href={l.href} aria-current={atual(l.href)}>{l.nome}</a>)}
+      <a class="btn btn--navy" href={linkWhatsapp()} {...(whatsappOk ? { target: '_blank', rel: 'noopener' } : {})}>
+        <Icon nome="whatsapp" /> Pedir orçamento
+      </a>
+    </nav>
+  </div>
+</header>

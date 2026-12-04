@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+const { servico } = Astro.props;
+---
+<a class="card" href={`/servicos/${servico.slug}/`}>
+  <span class="card__icon"><Icon nome={servico.icone} /></span>
+  <h3>{servico.nome}</h3>
+  <p>{servico.resumo}</p>
+  <span class="card__more">Saiba mais <Icon nome="seta" /></span>
+</a>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import HeroBars from '../components/HeroBars.astro';
+import Dado from '../components/Dado.astro';
+import { SITE } from '../data/site.mjs';
+const crumbs = [{ nome: 'Política de privacidade', href: '/politica-de-privacidade/' }];
+---
+<Base
+  titulo="Política de Privacidade"
+  descricao="Como a Avalis trata os dados pessoais de quem entra em contato pelo site, em conformidade com a LGPD."
+  breadcrumbs={crumbs}
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>Política de privacidade</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow prose">
+      <p>Esta política explica como a {SITE.nomeCompleto} trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <h2>Quem é o controlador</h2>
+      <p>{SITE.nomeCompleto}. Contato do responsável: <Dado valor={SITE.email} />.</p>
+      <h2>Quais dados coletamos</h2>
+      <p>Coletamos apenas os dados que você nos envia ao pedir um orçamento: nome, telefone, e-mail e as informações sobre o imóvel e o serviço desejado.</p>
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Responder ao seu contato e elaborar propostas</li>
+        <li>Prestar o serviço contratado</li>
+        <li>Cumprir obrigações legais e profissionais</li>
+      </ul>
+      <h2>Compartilhamento</h2>
+      <p>Não vendemos dados. Podemos usar serviços de terceiros, como o WhatsApp e o provedor de e-mail, para atender você.</p>
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, usando o e-mail acima.</p>
+      <h2>Cookies e métricas</h2>
+      <p>Este site não usa cookies de publicidade. Caso passemos a usar ferramentas de métricas, esta política será atualizada.</p>
+    </div>
+  </section>
+</Base>

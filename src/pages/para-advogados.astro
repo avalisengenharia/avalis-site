@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import HeroBars from '../components/HeroBars.astro';
+import { emCidade, linkWhatsapp, whatsappOk } from '../data/site.mjs';
+
+const crumbs = [{ nome: 'Para advogados', href: '/para-advogados/' }];
+const faq = [
+  {
+    q: 'A Avalis faz perícia judicial?',
+    a: 'A Avalis elabora laudos e pareceres técnicos particulares. A perícia determinada pelo juízo segue regras próprias do processo. Alinhe com a Avalis a finalidade antes de contratar.',
+  },
+  {
+    q: 'Posso contratar a avaliação em nome do meu cliente?',
+    a: 'Sim. Informe a finalidade do laudo, o imóvel e o prazo da demanda no primeiro contato. Assim o escopo já nasce alinhado ao caso.',
+  },
+  {
+    q: 'Quais documentos o escritório precisa enviar?',
+    a: 'Em geral, matrícula, carnê de IPTU e plantas, se houver. Cada caso pode exigir documentos adicionais, e informamos isso na proposta.',
+  },
+];
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Base
+  titulo={`Avaliação de Imóveis para Advogados${emCidade}`}
+  descricao="Laudos de avaliação e laudos técnicos de engenharia para escritórios de advocacia: leilão, inventário, partilha, desapropriação, IPTU e ações de vizinhança."
+  breadcrumbs={crumbs}
+  faq={faq}
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>Laudos de engenharia para escritórios de advocacia</h1>
+      <p class="lead">Quando o processo depende de um valor ou de uma causa técnica, o laudo faz a diferença. A Avalis atende advogados de direito imobiliário e de família.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={linkWhatsapp('Olá! Sou advogado(a) e gostaria de falar sobre um laudo para um caso.')} {...ext}><Icon nome="whatsapp" /> Falar sobre um caso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap page">
+      <article class="prose">
+        <h2>Direito imobiliário</h2>
+        <ul>
+          <li><strong>Imóvel em leilão:</strong> avaliação do valor real de mercado para dar sequência ao processo.</li>
+          <li><strong>Desapropriação:</strong> laudo de avaliação para apurar o valor devido ao proprietário.</li>
+          <li><strong>Contestação de IPTU:</strong> laudo para embasar a discussão quando o valor parece desproporcional ao de mercado.</li>
+          <li><strong>Vícios construtivos e infiltrações:</strong> laudo de causa e origem, que mostra por que o problema ocorreu.</li>
+          <li><strong>Ações de vizinhança:</strong> laudo cautelar de vizinhança, com registro do estado anterior à obra.</li>
+        </ul>
+
+        <h2>Direito de família e sucessões</h2>
+        <ul>
+          <li><strong>Divórcio e dissolução de união estável:</strong> valor de mercado do imóvel para uma partilha em bases objetivas.</li>
+          <li><strong>Inventário:</strong> avaliação dos imóveis para partilha entre herdeiros.</li>
+        </ul>
+
+        <div class="callout">
+          <h2>Por que um laudo técnico ajuda</h2>
+          <p>Em muitos casos, cada parte tem a sua própria ideia de valor. Um diz que o apartamento vale R$ 1 milhão. O outro, R$ 700 mil.</p>
+          <p>O laudo substitui a opinião por método. Isso destrava negociações e dá segurança técnica ao que o advogado pleiteia.</p>
+        </div>
+
+        <h2>Como trabalhamos com escritórios</h2>
+        <ol class="steps">
+          <li><div><strong>Alinhamento da finalidade</strong><span>Definimos para que o laudo será usado e quais perguntas técnicas ele precisa responder.</span></div></li>
+          <li><div><strong>Vistoria e levantamento</strong><span>Inspeção do imóvel e levantamento de dados e documentos.</span></div></li>
+          <li><div><strong>Laudo fundamentado</strong><span>Documento técnico, com metodologia explicada, para uso no caso.</span></div></li>
+        </ol>
+        <p>
+          A avaliação de imóveis urbanos segue as diretrizes da série ABNT NBR 14653.
+          Veja os detalhes em <a href="/servicos/laudo-de-avaliacao-de-imoveis/">laudo de avaliação de imóveis</a> e
+          <a href="/servicos/laudos-tecnicos/">laudos técnicos de engenharia</a>.
+        </p>
+
+        <Faq itens={faq} />
+      </article>
+      <aside class="aside" aria-label="Contato">
+        <div class="aside__cta">
+          <h2>Tem um caso em andamento?</h2>
+          <p>Conte a finalidade e o tipo de imóvel. Retornamos com a proposta de escopo.</p>
+          <a class="btn btn--primary" href={linkWhatsapp('Olá! Sou advogado(a) e gostaria de falar sobre um laudo para um caso.')} {...ext}><Icon nome="whatsapp" /> WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CtaBand msg="Olá! Sou advogado(a) e gostaria de falar sobre um laudo para um caso." />
+</Base>

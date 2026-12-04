@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import HeroBars from '../components/HeroBars.astro';
+import Dado from '../components/Dado.astro';
+import { SITE, cidadeOk, regiaoOk, linkWhatsapp, whatsappOk, ehPendente, emCidade } from '../data/site.mjs';
+const crumbs = [{ nome: 'Contato', href: '/contato/' }];
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Base
+  titulo={`Contato e Orçamento${emCidade}`}
+  descricao="Peça um orçamento de laudo técnico, inspeção predial, vistoria de imóvel novo ou avaliação de imóvel. Fale com a Avalis."
+  breadcrumbs={crumbs}
+  tipoPagina="ContactPage"
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>Fale com a Avalis</h1>
+      <p class="lead">Conte o seu caso e receba orientação sobre o serviço mais adequado.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap two-col" style="align-items:start">
+      <div>
+        <h2>Canais de atendimento</h2>
+        <ul class="contact-list">
+          <li>
+            <Icon nome="whatsapp" />
+            <div>
+              <strong>WhatsApp</strong>
+              {whatsappOk
+                ? <a href={linkWhatsapp()} {...ext}>{SITE.telefoneExibicao}</a>
+                : <Dado valor={SITE.whatsapp} />}
+            </div>
+          </li>
+          <li>
+            <Icon nome="telefone" />
+            <div><strong>Telefone</strong><Dado valor={SITE.telefoneExibicao} /></div>
+          </li>
+          <li>
+            <Icon nome="mail" />
+            <div>
+              <strong>E-mail</strong>
+              {ehPendente(SITE.email) ? <Dado valor={SITE.email} /> : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+            </div>
+          </li>
+          <li>
+            <Icon nome="pin" />
+            <div>
+              <strong>Região de atendimento</strong>
+              <Dado valor={cidadeOk ? `${SITE.cidade} - ${SITE.uf}` : SITE.cidade} />
+              {regiaoOk && <span> · {SITE.regiaoAtendida}</span>}
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h2>O que enviar para agilizar o orçamento</h2>
+        <ul>
+          <li>Tipo de imóvel e endereço aproximado</li>
+          <li>O que está acontecendo, com fotos se possível</li>
+          <li>Há quanto tempo o problema existe</li>
+          <li>Para que o laudo será usado (obra, processo, venda, condomínio)</li>
+          <li>Se houve reforma ou obra recente por perto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

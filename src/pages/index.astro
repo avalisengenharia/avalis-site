@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import HeroBars from '../components/HeroBars.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Dado from '../components/Dado.astro';
+import { SITE, emCidade, linkWhatsapp, whatsappOk } from '../data/site.mjs';
+import { servicosPrincipais } from '../data/servicos.mjs';
+
+const faq = [
+  {
+    q: 'O que é engenharia diagnóstica?',
+    a: 'É a área da engenharia que investiga as "doenças" das edificações. A engenheira levanta o histórico, inspeciona, identifica a causa de cada problema e indica o tratamento correto.',
+  },
+  {
+    q: 'Qual a diferença entre avaliação de imóvel e laudo técnico?',
+    a: 'A avaliação de imóvel determina o valor de mercado. O laudo técnico investiga defeitos e condições da construção, como infiltrações e fissuras. São serviços diferentes.',
+  },
+  {
+    q: 'Preciso de um laudo ou posso chamar um pedreiro?',
+    a: 'O pedreiro executa o reparo, mas não faz o diagnóstico. Sem saber a causa, o problema costuma voltar e o gasto se repete. O laudo evita esse ciclo.',
+  },
+  {
+    q: 'Como faço para pedir um orçamento?',
+    a: 'Fale com a Avalis pelo WhatsApp ou pelo formulário de contato. Descreva o imóvel e o problema. Indicamos o serviço mais adequado e enviamos a proposta.',
+  },
+];
+
+const casos = [
+  { icone: 'gota', titulo: 'Tenho um problema no imóvel', texto: 'Infiltração, fissura, mancha, revestimento soltando.', href: '/servicos/laudos-tecnicos/', cta: 'Ver laudos técnicos' },
+  { icone: 'cifra', titulo: 'Quero saber quanto vale o imóvel', texto: 'Compra e venda, inventário, divórcio, leilão, IPTU.', href: '/servicos/laudo-de-avaliacao-de-imoveis/', cta: 'Ver avaliação de imóveis' },
+  { icone: 'chave', titulo: 'Vou receber um imóvel novo', texto: 'Conferência técnica antes de assinar o recebimento.', href: '/servicos/vistoria-de-imovel-novo/', cta: 'Ver vistoria de imóvel novo' },
+  { icone: 'predio', titulo: 'Sou síndico ou gestor', texto: 'Check-up do edifício e apoio técnico contínuo.', href: '/servicos/inspecao-predial/', cta: 'Ver inspeção predial' },
+];
+
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Base
+  titulo={`Engenharia Diagnóstica e Laudos${emCidade}`}
+  descricao="Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis. Diagnóstico claro, feito por engenheira civil."
+  faq={faq}
+  tipoPagina="WebPage"
+>
+  <section class="hero">
+    <HeroBars />
+    <div class="wrap">
+      <span class="eyebrow">Avaliações e Perícias</span>
+      <h1>Diagnóstico técnico para entender o que acontece com o seu imóvel</h1>
+      <p class="lead">
+        Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis.
+        Engenharia diagnóstica com explicação clara e embasamento técnico.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
+        <a class="btn btn--ghost" href="/servicos/">Conhecer os serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="qual-caso">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Por onde começar</span>
+        <h2 id="qual-caso">Qual é o seu caso?</h2>
+        <p class="lead">Muita gente busca "avaliação de engenheiro" sem saber qual serviço precisa. Escolha a situação que mais se parece com a sua.</p>
+      </div>
+      <div class="grid grid--2">
+        {casos.map((c) => (
+          <a class="card card--case" href={c.href}>
+            <span class="card__icon"><Icon nome={c.icone} /></span>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+            <span class="card__more">{c.cta} <Icon nome="seta" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="checkup">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Engenharia diagnóstica</span>
+        <h2 id="checkup">Todo edifício envelhece. O que muda é o cuidado.</h2>
+        <p>Uma edificação é como uma pessoa. Ela envelhece naturalmente e, de tempos em tempos, precisa de um check-up.</p>
+        <p>Alguns sinais são esperados com o tempo. Outros aparecem fora de hora e funcionam como alerta de que algo vai mal.</p>
+        <p>A engenharia diagnóstica trata dessas "doenças" das construções. O trabalho segue a lógica de uma consulta médica: histórico, exames e só depois o tratamento.</p>
+      </div>
+      <blockquote class="quote">
+        Tampar uma fissura com massa comum pode esconder o sintoma e piorar o problema.
+        <br /><br />Primeiro o diagnóstico. Depois o reparo.
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Serviços</span>
+        <h2 id="servicos">O que a Avalis faz</h2>
+      </div>
+      <div class="grid grid--3">
+        {servicosPrincipais.map((s) => <ServiceCard servico={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="publico">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Para quem</span>
+        <h2 id="publico">Quem mais precisa do olhar técnico</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Síndicos e condomínios</h3>
+          <p>O síndico responde pela conservação e pela segurança do condomínio. Ele precisa de decisões respaldadas por um profissional habilitado.</p>
+          <a class="card__more" href="/servicos/assessoria-condominial/">Assessoria condominial <Icon nome="seta" /></a>
+        </div>
+        <div class="card">
+          <h3>Advogados</h3>
+          <p>Imóveis em leilão, inventário, partilha e ações de vizinhança pedem um número e uma causa técnica.</p>
+          <a class="card__more" href="/para-advogados/">Atuação com escritórios <Icon nome="seta" /></a>
+        </div>
+        <div class="card">
+          <h3>Proprietários e compradores</h3>
+          <p>Quem vai receber um imóvel novo, reformar ou resolver uma infiltração precisa saber o que está de fato acontecendo.</p>
+          <a class="card__more" href="/servicos/vistoria-de-imovel-novo/">Vistoria de imóvel novo <Icon nome="seta" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="como">
+    <div class="narrow">
+      <span class="eyebrow">Como funciona</span>
+      <h2 id="como">Do primeiro contato ao laudo</h2>
+      <ol class="steps">
+        <li><div><strong>Você conta o caso</strong><span>Pelo WhatsApp ou pelo formulário. Descreva o imóvel e o que está acontecendo.</span></div></li>
+        <li><div><strong>Definimos o serviço certo</strong><span>Indicamos o tipo de laudo, vistoria ou avaliação mais adequado e enviamos a proposta.</span></div></li>
+        <li><div><strong>Vistoria e investigação</strong><span>A engenheira vai ao imóvel, registra tudo e investiga a causa quando necessário.</span></div></li>
+        <li><div><strong>Laudo com o caminho a seguir</strong><span>Você recebe um documento técnico claro, com diagnóstico e recomendações.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="sobre-resumo">
+    <div class="narrow">
+      <span class="eyebrow">Quem assina os laudos</span>
+      <h2 id="sobre-resumo">Engenharia civil com foco em diagnóstico</h2>
+      <p>
+        A Avalis é conduzida por uma engenheira civil especializada em engenharia diagnóstica.
+        O nome vem de "avaliação", o ponto de partida da empresa. Hoje o trabalho abrange laudos técnicos, inspeção, vistoria e avaliação de imóveis.
+      </p>
+      <p>
+        Responsável técnica: <Dado valor={SITE.responsavel.nome} />. CREA: <Dado valor={SITE.responsavel.crea} />.
+      </p>
+      <a class="btn btn--outline" href="/sobre/">Conheça a Avalis</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow"><Faq itens={faq} /></div>
+  </section>
+
+  <CtaBand />
+</Base>

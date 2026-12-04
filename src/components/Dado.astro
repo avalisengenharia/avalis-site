@@ -1,0 +1,6 @@
+---
+import { ehPendente } from '../data/site.mjs';
+const { valor } = Astro.props;
+const pend = ehPendente(valor);
+---
+{pend ? <span class="pendente">{valor || '[CONFIRMAR]'}</span> : <span>{valor}</span>}

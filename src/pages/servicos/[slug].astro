@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import HeroBars from '../../components/HeroBars.astro';
+import { emCidade, linkWhatsapp, whatsappOk } from '../../data/site.mjs';
+import { servicos, servicosPorSlug, filhosDe } from '../../data/servicos.mjs';
+import { comLocal, nodeServico } from '../../lib/schema.mjs';
+
+export function getStaticPaths() {
+  return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const pai = s.parent ? servicosPorSlug[s.parent] : null;
+const filhos = filhosDe(s.slug);
+const relacionados = (s.relacionados ?? []).map((r) => servicosPorSlug[r]).filter(Boolean);
+
+const crumbs = [
+  { nome: 'Serviços', href: '/servicos/' },
+  ...(pai ? [{ nome: pai.nome, href: `/servicos/${pai.slug}/` }] : []),
+  { nome: s.nome, href: `/servicos/${s.slug}/` },
+];
+const titulo = comLocal(s.seoTitle, emCidade);
+const h1 = comLocal(s.h1, emCidade);
+const url = new URL(`/servicos/${s.slug}/`, Astro.site).toString();
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+const outros = (pai ? [pai, ...filhosDe(pai.slug).filter((f) => f.slug !== s.slug)] : [...filhos, ...relacionados.filter((r) => !filhos.includes(r))]).slice(0, 6);
+---
+<Base
+  titulo={titulo}
+  descricao={s.seoDescription}
+  breadcrumbs={crumbs}
+  faq={s.faq}
+  schemaExtra={[nodeServico({ site: Astro.site!.toString(), url, nome: s.nome, descricao: s.seoDescription })]}
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>{h1}</h1>
+      <p class="lead">{s.intro[0]}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={linkWhatsapp(s.ctaMsg)} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap page">
+      <article class="prose">
+        {s.intro.slice(1).map((p) => <p>{p}</p>)}
+
+        {s.blocos.map((b) => (
+          b.destaque
+            ? (
+              <div class="callout">
+                <h2>{b.titulo}</h2>
+                {b.texto?.map((t) => <p>{t}</p>)}
+                {b.lista && <ul>{b.lista.map((li) => <li>{li}</li>)}</ul>}
+              </div>
+            )
+            : (
+              <>
+                <h2>{b.titulo}</h2>
+                {b.texto?.map((t) => <p>{t}</p>)}
+                {b.lista && <ul>{b.lista.map((li) => <li>{li}</li>)}</ul>}
+              </>
+            )
+        ))}
+
+        {filhos.length > 0 && (
+          <>
+            <h2>Tipos de laudo</h2>
+            <div class="grid grid--2" style="margin-bottom:2rem">
+              {filhos.map((f) => <ServiceCard servico={f} />)}
+            </div>
+          </>
+        )}
+
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          {s.etapas.map((e) => (
+            <li><div><strong>{e.titulo}</strong><span>{e.texto}</span></div></li>
+          ))}
+        </ol>
+
+        <Faq itens={s.faq} />
+      </article>
+
+      <aside class="aside" aria-label="Contato e serviços relacionados">
+        <div class="aside__cta">
+          <h2>Peça um orçamento</h2>
+          <p>Conte o seu caso. Indicamos o caminho adequado e enviamos a proposta.</p>
+          <a class="btn btn--primary" href={linkWhatsapp(s.ctaMsg)} {...ext}><Icon nome="whatsapp" /> WhatsApp</a>
+        </div>
+        {outros.length > 0 && (
+          <div class="aside__links">
+            <h2>Veja também</h2>
+            <ul>
+              {outros.map((o) => <li><a href={`/servicos/${o.slug}/`}>{o.nome}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand msg={s.ctaMsg} />
+</Base>

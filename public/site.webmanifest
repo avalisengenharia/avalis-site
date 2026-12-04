@@ -1,0 +1,13 @@
+{
+  "name": "Avalis Avaliações e Perícias",
+  "short_name": "Avalis",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#093456",
+  "theme_color": "#093456",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

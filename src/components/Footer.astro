@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-claro.png';
+import Dado from './Dado.astro';
+import { SITE, cidadeOk } from '../data/site.mjs';
+import { servicosPrincipais } from '../data/servicos.mjs';
+const ano = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <Image class="footer__logo" src={logo} alt={SITE.nomeCompleto} width={300} loading="lazy" />
+        <p>{SITE.slogan}.</p>
+      </div>
+      <nav aria-label="Serviços">
+        <h2>Serviços</h2>
+        <ul>
+          {servicosPrincipais.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Institucional">
+        <h2>Avalis</h2>
+        <ul>
+          <li><a href="/sobre/">Sobre</a></li>
+          <li><a href="/para-advogados/">Para advogados</a></li>
+          <li><a href="/contato/">Contato</a></li>
+          <li><a href="/politica-de-privacidade/">Política de privacidade</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li>WhatsApp/Telefone: <Dado valor={SITE.telefoneExibicao} /></li>
+          <li>E-mail: <Dado valor={SITE.email} /></li>
+          <li>Local: <Dado valor={cidadeOk ? `${SITE.cidade} - ${SITE.uf}` : SITE.cidade} /></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© {ano} {SITE.nomeCompleto}. Todos os direitos reservados.</span>
+      <span>{SITE.responsavel.titulo}: <Dado valor={SITE.responsavel.nome} /> · CREA: <Dado valor={SITE.responsavel.crea} /></span>
+    </div>
+  </div>
+</footer>

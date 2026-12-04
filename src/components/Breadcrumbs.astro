@@ -1,0 +1,15 @@
+---
+const { itens } = Astro.props; // [{nome, href}] sem o "Início"
+const todos = [{ nome: 'Início', href: '/' }, ...itens];
+---
+<nav class="crumbs" aria-label="Você está aqui">
+  <ol>
+    {todos.map((it, i) => (
+      <li>
+        {i === todos.length - 1
+          ? <span aria-current="page">{it.nome}</span>
+          : <a href={it.href}>{it.nome}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>

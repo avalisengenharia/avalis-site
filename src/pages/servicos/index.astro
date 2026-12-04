@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import HeroBars from '../../components/HeroBars.astro';
+import { emCidade } from '../../data/site.mjs';
+import { servicosPrincipais } from '../../data/servicos.mjs';
+const crumbs = [{ nome: 'Serviços', href: '/servicos/' }];
+---
+<Base
+  titulo={`Serviços de Engenharia Diagnóstica${emCidade}`}
+  descricao="Vistoria de imóvel novo, laudos técnicos, inspeção predial, assessoria condominial e laudo de avaliação de imóveis. Conheça cada serviço da Avalis."
+  breadcrumbs={crumbs}
+  tipoPagina="CollectionPage"
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>Serviços da Avalis</h1>
+      <p class="lead">Cada serviço responde a uma pergunta diferente sobre o seu imóvel. Veja qual combina com a sua.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {servicosPrincipais.map((s) => <ServiceCard servico={s} />)}
+      </div>
+      <div class="callout" style="margin-top:3rem">
+        <h2>Avaliação, vistoria e laudo: qual é a diferença?</h2>
+        <p><strong>Avaliação de imóvel</strong> responde "quanto vale?". É o valor de mercado.</p>
+        <p><strong>Vistoria e inspeção</strong> respondem "como está?". Conferem o estado do imóvel ou do edifício.</p>
+        <p><strong>Laudo técnico</strong> responde "por que aconteceu e como resolver?". Investiga a causa dos problemas.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

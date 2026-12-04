@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import HeroBars from '../components/HeroBars.astro';
+import Dado from '../components/Dado.astro';
+import { SITE, emCidade } from '../data/site.mjs';
+const crumbs = [{ nome: 'Sobre', href: '/sobre/' }];
+---
+<Base
+  titulo={`Sobre a Avalis: Engenharia Diagnóstica${emCidade}`}
+  descricao="Conheça a Avalis Avaliações e Perícias, empresa de engenharia diagnóstica conduzida por engenheira civil. Laudos, inspeções e avaliações com método."
+  breadcrumbs={crumbs}
+  tipoPagina="AboutPage"
+>
+  <section class="hero hero--compact">
+    <HeroBars />
+    <div class="wrap">
+      <Breadcrumbs itens={crumbs} />
+      <h1>Sobre a Avalis</h1>
+      <p class="lead">Engenharia civil aplicada ao diagnóstico de edificações.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>De avaliação de imóveis à engenharia diagnóstica</h2>
+      <p>O nome Avalis vem de "avaliação". A empresa nasceu com a intenção de trabalhar com avaliação de imóveis.</p>
+      <p>Com o tempo, o foco passou para a engenharia diagnóstica. Esse é o nicho da engenharia que cuida da parte técnica das patologias das edificações: investigar o que há de errado, entender a causa e indicar o tratamento correto.</p>
+      <p>A avaliação de imóveis continua no portfólio, atendendo de forma particular pessoas, empresas e escritórios de advocacia.</p>
+
+      <h2>Como pensamos o trabalho</h2>
+      <ul>
+        <li><strong>Diagnóstico antes do reparo.</strong> Tratar o sintoma sem conhecer a causa costuma sair mais caro.</li>
+        <li><strong>Explicação clara.</strong> O laudo precisa ser entendido por quem decide: o síndico, o proprietário, o advogado.</li>
+        <li><strong>Método e registro.</strong> Conclusões apoiadas em inspeção, fotos e normas técnicas.</li>
+        <li><strong>Responsabilidade técnica.</strong> Cada trabalho é assinado por profissional habilitado.</li>
+      </ul>
+
+      <h2>Responsável técnica</h2>
+      <p>
+        <Dado valor={SITE.responsavel.nome} /><br />
+        {SITE.responsavel.titulo}<br />
+        CREA: <Dado valor={SITE.responsavel.crea} />
+      </p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,109 @@
+---
+import '@fontsource/jura/500.css';
+import '@fontsource/jura/700.css';
+import '@fontsource-variable/open-sans/index.css';
+import '../styles/global.css';
+import juraLatin from '@fontsource/jura/files/jura-latin-700-normal.woff2?url';
+import openLatin from '@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PreviaAviso from '../components/PreviaAviso.astro';
+import { SITE, lancamentoLiberado } from '../data/site.mjs';
+import { deveSerNoindex } from '../data/indexacao.mjs';
+import {
+  nodeOrganizacao, nodePessoa, nodeWebsite, nodeWebPage, nodeBreadcrumb, nodeFaq,
+} from '../lib/schema.mjs';
+
+interface Props {
+  titulo: string;               // sem a marca; a marca é acrescentada aqui
+  descricao: string;
+  tituloCompleto?: boolean;     // true = não acrescentar " | Avalis"
+  breadcrumbs?: { nome: string; href: string }[];
+  faq?: { q: string; a: string }[];
+  schemaExtra?: Record<string, unknown>[];
+  tipoPagina?: string;
+  ogImage?: string;
+}
+const {
+  titulo, descricao, tituloCompleto = false, breadcrumbs = [], faq, schemaExtra = [],
+  tipoPagina = 'WebPage', ogImage = '/og-default.png',
+} = Astro.props;
+
+const site = Astro.site!.toString();
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, site).toString();
+const title = tituloCompleto ? titulo : `${titulo} | ${SITE.nome}`;
+const noindex = deveSerNoindex(pathname);
+const og = new URL(ogImage, site).toString();
+
+const grafo = [
+  nodeOrganizacao(site),
+  nodePessoa(site),
+  nodeWebsite(site),
+  nodeWebPage({ site, url: canonical, title, description: descricao, tipo: tipoPagina }),
+  breadcrumbs.length ? nodeBreadcrumb(site, [{ nome: 'Início', href: '/' }, ...breadcrumbs]) : null,
+  nodeFaq(faq ?? []),
+  ...schemaExtra,
+].filter(Boolean);
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo });
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={!lancamentoLiberado ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content={SITE.corPrimaria} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <link rel="preload" href={juraLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={openLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nomeCompleto} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logomarca da Avalis Avaliações e Perícias" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={og} />
+
+    <script type="application/ld+json" set:html={jsonld} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    {!lancamentoLiberado && <PreviaAviso />}
+    <Header pathname={pathname} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('.menu-toggle');
+        var n = document.getElementById('menu-principal');
+        if (!b || !n) return;
+        b.addEventListener('click', function () {
+          var open = n.getAttribute('data-open') === 'true';
+          n.setAttribute('data-open', String(!open));
+          b.setAttribute('aria-expanded', String(!open));
+        });
+      })();
+    </script>
+  </body>
+</html>
