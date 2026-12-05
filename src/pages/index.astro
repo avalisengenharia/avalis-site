@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import HeroBars from '../components/HeroBars.astro';
+import { Image } from 'astro:assets';
+import fachada from '../assets/fotos/home-fachada.jpg';
 import ServiceCard from '../components/ServiceCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -44,18 +45,22 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
   tipoPagina="WebPage"
 >
   <section class="hero">
-    <HeroBars />
-    <div class="wrap">
-      <span class="eyebrow">Avaliações e Perícias</span>
-      <h1>Diagnóstico técnico para entender o que acontece com o seu imóvel</h1>
-      <p class="lead">
-        Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis.
-        Engenharia diagnóstica com explicação clara e embasamento técnico.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
-        <a class="btn btn--ghost" href="/servicos/">Conhecer os serviços</a>
+    <div class="wrap hero__grid hero__grid--foto">
+      <div>
+        <span class="eyebrow">Avaliações e Perícias</span>
+        <h1>Diagnóstico técnico para entender o que acontece com o seu imóvel</h1>
+        <p class="lead">
+          Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis.
+          Engenharia diagnóstica com explicação clara e embasamento técnico.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
+          <a class="btn btn--ghost" href="/servicos/">Conhecer os serviços</a>
+        </div>
       </div>
+      <figure class="hero__photo hero__photo--tall">
+        <Image src={fachada} alt="Fachada de edifício residencial moderno contra o céu azul" widths={[480, 720, 960]} sizes="(max-width: 860px) 0px, 440px" loading="eager" fetchpriority="high" />
+      </figure>
     </div>
   </section>
 

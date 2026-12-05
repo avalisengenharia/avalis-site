@@ -13,6 +13,7 @@
  * @typedef {{ q: string, a: string }} Pergunta
  * @typedef {{
  *   slug: string, nome: string, h1: string, seoTitle: string, seoDescription: string,
+ *   foto?: string, fotoAlt?: string,
  *   resumo: string, icone: string, indexavel: boolean, ctaMsg: string, parent?: string,
  *   intro: string[], blocos: Bloco[], etapas: Etapa[], faq: Pergunta[], relacionados?: string[]
  * }} Servico
@@ -25,6 +26,8 @@ export const servicos = [
   // ===========================================================================
   {
     slug: 'vistoria-de-imovel-novo',
+    foto: 'vistoria-imovel-novo',
+    fotoAlt: 'Sala de apartamento vazia, com piso de madeira e paredes brancas, pronta para a vistoria de recebimento',
     nome: 'Vistoria de imóvel novo',
     h1: 'Vistoria de imóvel novo{local}',
     seoTitle: 'Vistoria de Imóvel Novo{local}',
@@ -432,6 +435,8 @@ export const servicos = [
   },
   {
     slug: 'laudo-estrutural-e-fissuras',
+    foto: 'fissuras',
+    fotoAlt: 'Fissura vertical em parede branca, em close',
     nome: 'Laudo estrutural e de fissuras',
     parent: 'laudos-tecnicos',
     h1: 'Laudo estrutural e de fissuras{local}',
@@ -497,6 +502,8 @@ export const servicos = [
   },
   {
     slug: 'laudo-de-fachada-e-telhado',
+    foto: 'fachada-telhado',
+    fotoAlt: 'Telhado de telhas cerâmicas com manchas de umidade e biodeterioração',
     nome: 'Laudo de fachada e telhado',
     parent: 'laudos-tecnicos',
     h1: 'Laudo de fachada e telhado{local}',
@@ -565,6 +572,8 @@ export const servicos = [
   // ===========================================================================
   {
     slug: 'inspecao-predial',
+    foto: 'inspecao-predial',
+    fotoAlt: 'Fachada de edifício residencial com varandas envidraçadas',
     nome: 'Inspeção predial',
     h1: 'Inspeção predial{local}',
     seoTitle: 'Inspeção Predial para Condomínios{local}',
@@ -651,6 +660,8 @@ export const servicos = [
   // ===========================================================================
   {
     slug: 'assessoria-condominial',
+    foto: 'assessoria-condominial',
+    fotoAlt: 'Fachada de prédio residencial com varandas, vista de baixo para cima',
     nome: 'Assessoria condominial',
     h1: 'Assessoria de engenharia para condomínios{local}',
     seoTitle: 'Engenheiro para Condomínio{local}',
@@ -730,6 +741,8 @@ export const servicos = [
   // ===========================================================================
   {
     slug: 'laudo-de-avaliacao-de-imoveis',
+    foto: 'avaliacao-imoveis',
+    fotoAlt: 'Casa residencial com telhado de telhas cerâmicas, muro e jardim',
     nome: 'Laudo de avaliação de imóveis',
     h1: 'Laudo de avaliação de imóveis{local}',
     seoTitle: 'Avaliação de Imóveis{local}: Valor de Mercado',
