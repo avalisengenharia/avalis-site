@@ -2,30 +2,61 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-cor.png';
 import Icon from './Icon.astro';
-import { SITE, linkWhatsapp, whatsappOk } from '../data/site.mjs';
+import Dado from './Dado.astro';
+import { SITE, linkWhatsapp, whatsappOk, regiaoOk } from '../data/site.mjs';
 const { pathname } = Astro.props;
 const links = [
+  { href: '/', nome: 'Início' },
   { href: '/servicos/', nome: 'Serviços' },
   { href: '/para-advogados/', nome: 'Para advogados' },
   { href: '/sobre/', nome: 'Sobre' },
   { href: '/contato/', nome: 'Contato' },
 ];
-const atual = (href: string) => (pathname === href || (href !== '/' && pathname.startsWith(href)) ? 'page' : undefined);
+const atual = (href: string) =>
+  (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href)) ? 'page' : undefined;
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <header class="header">
-  <div class="wrap header__in">
-    <a class="brand" href="/" aria-label={`${SITE.nomeCompleto} - página inicial`}>
-      <Image src={logo} alt={SITE.nomeCompleto} height={144} loading="eager" fetchpriority="high" widths={[144, 288]} sizes="144px" />
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-      <Icon nome="menu" />
-      <span class="sr-only">Abrir menu</span>
-    </button>
-    <nav class="nav" id="menu-principal" data-open="false" aria-label="Principal">
-      {links.map((l) => <a href={l.href} aria-current={atual(l.href)}>{l.nome}</a>)}
-      <a class="btn btn--navy" href={linkWhatsapp()} {...(whatsappOk ? { target: '_blank', rel: 'noopener' } : {})}>
-        <Icon nome="whatsapp" /> Pedir orçamento
-      </a>
-    </nav>
+  <div class="topbar">
+    <div class="wrap topbar__in">
+      <span>Engenharia diagnóstica · <Dado valor={SITE.regiaoAtendida} /></span>
+      <span class="topbar__links">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={linkWhatsapp()} {...ext}>{SITE.telefoneExibicao}</a>
+      </span>
+    </div>
   </div>
+  <div class="header__main">
+    <div class="wrap header__in">
+      <a class="brand" href="/" aria-label={`${SITE.nomeCompleto} - página inicial`}>
+        <Image src={logo} alt={SITE.nomeCompleto} height={144} loading="eager" fetchpriority="high" widths={[144, 288]} sizes="144px" />
+      </a>
+      <ul class="info">
+        <li class="info__item">
+          <Icon nome="pin" />
+          <div><strong>Região atendida</strong><span><Dado valor={SITE.regiaoAtendida} /></span></div>
+        </li>
+        <li class="info__item">
+          <Icon nome="mail" />
+          <div><strong>E-mail</strong><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+        </li>
+        <li class="info__item">
+          <Icon nome="whatsapp" />
+          <div><strong>WhatsApp</strong><a href={linkWhatsapp()} {...ext}>{SITE.telefoneExibicao}</a></div>
+        </li>
+      </ul>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <Icon nome="menu" />
+        <span class="sr-only">Abrir menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar" id="menu-principal" data-open="false" aria-label="Principal">
+    <div class="wrap navbar__in">
+      <div class="navbar__links">
+        {links.map((l) => <a href={l.href} aria-current={atual(l.href)}>{l.nome}</a>)}
+      </div>
+      <a class="btn btn--navy" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
+    </div>
+  </nav>
 </header>

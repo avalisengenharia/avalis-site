@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Breadcrumbs from './Breadcrumbs.astro';
+import HeroBars from './HeroBars.astro';
+
+interface Props {
+  crumbs: { nome: string; href: string }[];
+  titulo: string;
+  lead?: string;
+  foto?: string;
+  alt?: string;
+}
+const fotos = import.meta.glob('../assets/fotos/*.jpg', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+const { crumbs, titulo, lead, foto, alt = '' } = Astro.props;
+const img = foto ? fotos[`../assets/fotos/${foto}.jpg`] : null;
+---
+<section class:list={['hero', 'hero--compact', img && 'hero--photo']}>
+  {img
+    ? <Image class="hero__bg" src={img} alt={alt} widths={[640, 960, 1440, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+    : <HeroBars />}
+  <div class="wrap">
+    <Breadcrumbs itens={crumbs} />
+    <h1>{titulo}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

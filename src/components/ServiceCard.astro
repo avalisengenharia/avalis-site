@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
-const { servico } = Astro.props;
+const { servico, destaque = false } = Astro.props;
 ---
-<a class="card" href={`/servicos/${servico.slug}/`}>
+<a class:list={['card', destaque && 'card--featured']} href={`/servicos/${servico.slug}/`}>
   <span class="card__icon"><Icon nome={servico.icone} /></span>
   <h3>{servico.nome}</h3>
   <p>{servico.resumo}</p>
-  <span class="card__more">Saiba mais <Icon nome="seta" /></span>
+  <span class="card__go"><Icon nome="seta" /><span class="sr-only">Saiba mais sobre {servico.nome}</span></span>
 </a>

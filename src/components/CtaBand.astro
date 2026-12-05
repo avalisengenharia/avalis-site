@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import HeroBars from './HeroBars.astro';
 import { linkWhatsapp, whatsappOk } from '../data/site.mjs';
 const {
   titulo = 'Conte o seu caso. Indicamos o serviço certo.',
@@ -8,13 +9,14 @@ const {
 } = Astro.props;
 const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<section class="section section--navy cta-band">
+<section class="section cta-band">
+  <HeroBars />
   <div class="narrow">
     <h2>{titulo}</h2>
     <p class="lead">{texto}</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> Falar pelo WhatsApp</a>
-      <a class="btn btn--ghost" href="/contato/">Ver outras formas de contato</a>
+      <a class="btn btn--navy" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> Falar pelo WhatsApp</a>
+      <a class="btn btn--outline" href="/contato/">Ver outras formas de contato</a>
     </div>
   </div>
 </section>

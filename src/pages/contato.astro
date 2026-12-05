@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import HeroBars from '../components/HeroBars.astro';
+import PageHero from '../components/PageHero.astro';
 import Dado from '../components/Dado.astro';
 import { SITE, cidadeOk, regiaoOk, linkWhatsapp, whatsappOk, ehPendente, emCidade } from '../data/site.mjs';
 const crumbs = [{ nome: 'Contato', href: '/contato/' }];
@@ -14,14 +13,7 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
   breadcrumbs={crumbs}
   tipoPagina="ContactPage"
 >
-  <section class="hero hero--compact">
-    <HeroBars />
-    <div class="wrap">
-      <Breadcrumbs itens={crumbs} />
-      <h1>Fale com a Avalis</h1>
-      <p class="lead">Conte o seu caso e receba orientação sobre o serviço mais adequado.</p>
-    </div>
-  </section>
+  <PageHero crumbs={crumbs} titulo={"Fale com a Avalis"} lead={"Conte o seu caso e receba orientação sobre o serviço mais adequado."} />
   <section class="section">
     <div class="wrap two-col" style="align-items:start">
       <div>

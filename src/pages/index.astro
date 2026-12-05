@@ -3,6 +3,11 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { Image } from 'astro:assets';
 import fachada from '../assets/fotos/home-fachada.jpg';
+import fotoDiagnostico from '../assets/fotos/laudos-tecnicos.jpg';
+import fotoInfiltracao from '../assets/fotos/laudo-infiltracao.jpg';
+import fotoCondominio from '../assets/fotos/assessoria-condominial.jpg';
+import fotoSobre from '../assets/fotos/vistoria-imovel-novo.jpg';
+import fotoFaq from '../assets/fotos/inspecao-predial.jpg';
 import ServiceCard from '../components/ServiceCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -36,6 +41,15 @@ const casos = [
   { icone: 'predio', titulo: 'Sou síndico ou gestor', texto: 'Check-up do edifício e apoio técnico contínuo.', href: '/servicos/inspecao-predial/', cta: 'Ver inspeção predial' },
 ];
 
+const cellsCasos: { icone?: string; titulo?: string; texto?: string; href?: string; cta?: string; foto?: ImageMetadata; alt?: string }[] = [
+  casos[0],
+  { foto: fotoInfiltracao, alt: 'Parede com mancha de infiltração e descascamento da pintura' },
+  casos[1],
+  casos[2],
+  { foto: fotoCondominio, alt: 'Fachada de prédio residencial com varandas, vista de baixo para cima' },
+  casos[3],
+];
+
 const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <Base
@@ -44,75 +58,84 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
   faq={faq}
   tipoPagina="WebPage"
 >
-  <section class="hero">
-    <div class="wrap hero__grid hero__grid--foto">
-      <div>
-        <span class="eyebrow">Avaliações e Perícias</span>
-        <h1>Diagnóstico técnico para entender o que acontece com o seu imóvel</h1>
-        <p class="lead">
-          Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis.
-          Engenharia diagnóstica com explicação clara e embasamento técnico.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
-          <a class="btn btn--ghost" href="/servicos/">Conhecer os serviços</a>
-        </div>
-      </div>
-      <figure class="hero__photo hero__photo--tall">
-        <Image src={fachada} alt="Fachada de edifício residencial moderno contra o céu azul" widths={[480, 720, 960]} sizes="(max-width: 860px) 0px, 440px" loading="eager" fetchpriority="high" />
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="qual-caso">
+  <section class="hero hero--photo hero--home">
+    <Image class="hero__bg" src={fachada} alt="Fachada de edifício residencial moderno contra o céu azul" widths={[640, 960, 1440, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Por onde começar</span>
-        <h2 id="qual-caso">Qual é o seu caso?</h2>
-        <p class="lead">Muita gente busca "avaliação de engenheiro" sem saber qual serviço precisa. Escolha a situação que mais se parece com a sua.</p>
-      </div>
-      <div class="grid grid--2">
-        {casos.map((c) => (
-          <a class="card card--case" href={c.href}>
-            <span class="card__icon"><Icon nome={c.icone} /></span>
-            <h3>{c.titulo}</h3>
-            <p>{c.texto}</p>
-            <span class="card__more">{c.cta} <Icon nome="seta" /></span>
-          </a>
-        ))}
+      <span class="eyebrow">Avaliações e Perícias</span>
+      <h1>Diagnóstico técnico para entender o que acontece com o seu imóvel</h1>
+      <p class="lead">
+        Laudos técnicos, inspeção predial, vistoria de imóvel novo, assessoria condominial e avaliação de imóveis.
+        Engenharia diagnóstica com explicação clara e embasamento técnico.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={linkWhatsapp()} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
+        <a class="btn btn--ghost" href="/servicos/">Conhecer os serviços</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--ivory" aria-labelledby="checkup">
-    <div class="wrap two-col">
+  <section class="section section--navy" aria-labelledby="servicos">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Serviços</span>
+          <h2 id="servicos">O que a Avalis faz</h2>
+        </div>
+        <p class="lead">Cada serviço responde a uma pergunta diferente sobre o seu imóvel. Veja qual combina com a sua.</p>
+      </div>
+      <div class="services">
+        {servicosPrincipais.map((s, i) => <ServiceCard servico={s} destaque={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="checkup">
+    <div class="wrap two-col two-col--wide">
+      <div class="leaf">
+        <Image src={fotoDiagnostico} alt="Engenheira anotando em prancheta durante uma vistoria técnica" widths={[480, 720, 960]} sizes="(max-width: 860px) 100vw, 520px" loading="lazy" />
+      </div>
       <div>
         <span class="eyebrow">Engenharia diagnóstica</span>
         <h2 id="checkup">Todo edifício envelhece. O que muda é o cuidado.</h2>
         <p>Uma edificação é como uma pessoa. Ela envelhece naturalmente e, de tempos em tempos, precisa de um check-up.</p>
         <p>Alguns sinais são esperados com o tempo. Outros aparecem fora de hora e funcionam como alerta de que algo vai mal.</p>
         <p>A engenharia diagnóstica trata dessas "doenças" das construções. O trabalho segue a lógica de uma consulta médica: histórico, exames e só depois o tratamento.</p>
+        <blockquote class="quote quote--sm">
+          Tampar uma fissura com massa comum pode esconder o sintoma e piorar o problema. Primeiro o diagnóstico. Depois o reparo.
+        </blockquote>
+        <ul class="checks">
+          <li>Histórico do imóvel</li>
+          <li>Inspeção e investigação da causa</li>
+          <li>Tratamento correto indicado no laudo</li>
+        </ul>
+        <a class="btn btn--primary" href="/sobre/">Conheça a Avalis</a>
       </div>
-      <blockquote class="quote">
-        Tampar uma fissura com massa comum pode esconder o sintoma e piorar o problema.
-        <br /><br />Primeiro o diagnóstico. Depois o reparo.
-      </blockquote>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="servicos">
+  <section class="section section--ivory" aria-labelledby="qual-caso">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Serviços</span>
-        <h2 id="servicos">O que a Avalis faz</h2>
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Por onde começar</span>
+        <h2 id="qual-caso">Qual é o seu caso?</h2>
+        <p class="lead">Muita gente busca "avaliação de engenheiro" sem saber qual serviço precisa. Escolha a situação que mais se parece com a sua.</p>
       </div>
-      <div class="grid grid--3">
-        {servicosPrincipais.map((s) => <ServiceCard servico={s} />)}
+      <div class="features">
+        {cellsCasos.map((c) => c.foto ? (
+          <figure class="feature-photo"><Image src={c.foto} alt={c.alt ?? ""} widths={[480, 720]} sizes="360px" loading="lazy" /></figure>
+        ) : (
+          <a class="feature" href={c.href}>
+            <span class="feature__icon"><Icon nome={c.icone} /></span>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+            <span class="feature__more">{c.cta} <Icon nome="seta" /></span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section section--ivory" aria-labelledby="publico">
+  <section class="section" aria-labelledby="publico">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Para quem</span>
@@ -138,11 +161,13 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
     </div>
   </section>
 
-  <section class="section" aria-labelledby="como">
-    <div class="narrow">
-      <span class="eyebrow">Como funciona</span>
-      <h2 id="como">Do primeiro contato ao laudo</h2>
-      <ol class="steps">
+  <section class="section section--ivory" aria-labelledby="como">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="como">Do primeiro contato ao laudo</h2>
+      </div>
+      <ol class="steps steps--row">
         <li><div><strong>Você conta o caso</strong><span>Pelo WhatsApp ou pelo formulário. Descreva o imóvel e o que está acontecendo.</span></div></li>
         <li><div><strong>Definimos o serviço certo</strong><span>Indicamos o tipo de laudo, vistoria ou avaliação mais adequado e enviamos a proposta.</span></div></li>
         <li><div><strong>Vistoria e investigação</strong><span>A engenheira vai ao imóvel, registra tudo e investiga a causa quando necessário.</span></div></li>
@@ -151,23 +176,33 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
     </div>
   </section>
 
-  <section class="section section--ivory" aria-labelledby="sobre-resumo">
-    <div class="narrow">
-      <span class="eyebrow">Quem assina os laudos</span>
-      <h2 id="sobre-resumo">Engenharia civil com foco em diagnóstico</h2>
-      <p>
-        A Avalis é conduzida por uma engenheira civil especializada em engenharia diagnóstica.
-        O nome vem de "avaliação", o ponto de partida da empresa. Hoje o trabalho abrange laudos técnicos, inspeção, vistoria e avaliação de imóveis.
-      </p>
-      <p>
-        Responsável técnica: <Dado valor={SITE.responsavel.nome} />. CREA: <Dado valor={SITE.responsavel.crea} />.
-      </p>
-      <a class="btn btn--outline" href="/sobre/">Conheça a Avalis</a>
+  <section class="section" aria-labelledby="sobre-resumo">
+    <div class="wrap two-col two-col--wide">
+      <div>
+        <span class="eyebrow">Quem assina os laudos</span>
+        <h2 id="sobre-resumo">Engenharia civil com foco em diagnóstico</h2>
+        <p>
+          A Avalis é conduzida por uma engenheira civil especializada em engenharia diagnóstica.
+          O nome vem de "avaliação", o ponto de partida da empresa. Hoje o trabalho abrange laudos técnicos, inspeção, vistoria e avaliação de imóveis.
+        </p>
+        <p>
+          Responsável técnica: <Dado valor={SITE.responsavel.nome} />. Registro: <Dado valor={SITE.responsavel.crea} />.
+        </p>
+        <a class="btn btn--primary" href="/sobre/">Conheça a Avalis</a>
+      </div>
+      <figure class="frame">
+        <Image src={fotoSobre} alt="Sala de apartamento vazia, com piso de madeira e paredes brancas, pronta para a vistoria de recebimento" widths={[480, 720, 960]} sizes="(max-width: 860px) 100vw, 520px" loading="lazy" />
+      </figure>
     </div>
   </section>
 
-  <section class="section">
-    <div class="narrow"><Faq itens={faq} /></div>
+  <section class="section section--ivory">
+    <div class="wrap two-col two-col--wide two-col--top">
+      <figure class="photo-tall">
+        <Image src={fotoFaq} alt="Fachada de edifício residencial com varandas envidraçadas" widths={[480, 720, 960]} sizes="(max-width: 860px) 100vw, 520px" loading="lazy" />
+      </figure>
+      <Faq itens={faq} eyebrow="Perguntas frequentes" titulo="Tire as suas dúvidas" />
+    </div>
   </section>
 
   <CtaBand />

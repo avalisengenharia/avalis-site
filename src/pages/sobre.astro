@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
-import HeroBars from '../components/HeroBars.astro';
+import PageHero from '../components/PageHero.astro';
 import Dado from '../components/Dado.astro';
 import { SITE, emCidade } from '../data/site.mjs';
 const crumbs = [{ nome: 'Sobre', href: '/sobre/' }];
@@ -13,14 +12,7 @@ const crumbs = [{ nome: 'Sobre', href: '/sobre/' }];
   breadcrumbs={crumbs}
   tipoPagina="AboutPage"
 >
-  <section class="hero hero--compact">
-    <HeroBars />
-    <div class="wrap">
-      <Breadcrumbs itens={crumbs} />
-      <h1>Sobre a Avalis</h1>
-      <p class="lead">Engenharia civil aplicada ao diagnóstico de edificações.</p>
-    </div>
-  </section>
+  <PageHero crumbs={crumbs} titulo={"Sobre a Avalis"} lead={"Engenharia civil aplicada ao diagnóstico de edificações."} foto="laudos-tecnicos" alt="Engenheira anotando em prancheta durante uma vistoria técnica" />
   <section class="section">
     <div class="narrow prose">
       <h2>De avaliação de imóveis à engenharia diagnóstica</h2>
@@ -40,7 +32,7 @@ const crumbs = [{ nome: 'Sobre', href: '/sobre/' }];
       <p>
         <Dado valor={SITE.responsavel.nome} /><br />
         {SITE.responsavel.titulo}<br />
-        CREA: <Dado valor={SITE.responsavel.crea} />
+        Registro: <Dado valor={SITE.responsavel.crea} />
       </p>
     </div>
   </section>

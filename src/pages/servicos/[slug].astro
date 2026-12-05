@@ -1,17 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
-import HeroBars from '../../components/HeroBars.astro';
-import { Image } from 'astro:assets';
+import PageHero from '../../components/PageHero.astro';
 import { emCidade, linkWhatsapp, whatsappOk } from '../../data/site.mjs';
 import { servicos, servicosPorSlug, filhosDe } from '../../data/servicos.mjs';
 import { comLocal, nodeServico } from '../../lib/schema.mjs';
-
-const fotos = import.meta.glob('../../assets/fotos/*.jpg', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
 
 export function getStaticPaths() {
   return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -29,7 +25,6 @@ const crumbs = [
 const titulo = comLocal(s.seoTitle, emCidade);
 const h1 = comLocal(s.h1, emCidade);
 const url = new URL(`/servicos/${s.slug}/`, Astro.site).toString();
-const foto = s.foto ? fotos[`../../assets/fotos/${s.foto}.jpg`] : null;
 const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
 const outros = (pai ? [pai, ...filhosDe(pai.slug).filter((f) => f.slug !== s.slug)] : [...filhos, ...relacionados.filter((r) => !filhos.includes(r))]).slice(0, 6);
 ---
@@ -40,24 +35,11 @@ const outros = (pai ? [pai, ...filhosDe(pai.slug).filter((f) => f.slug !== s.slu
   faq={s.faq}
   schemaExtra={[nodeServico({ site: Astro.site!.toString(), url, nome: s.nome, descricao: s.seoDescription })]}
 >
-  <section class="hero hero--compact">
-    {!foto && <HeroBars />}
-    <div class:list={['wrap', foto && 'hero__grid hero__grid--foto']}>
-      <div>
-        <Breadcrumbs itens={crumbs} />
-        <h1>{h1}</h1>
-        <p class="lead">{s.intro[0]}</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href={linkWhatsapp(s.ctaMsg)} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
-        </div>
-      </div>
-      {foto && (
-        <figure class="hero__photo">
-          <Image src={foto} alt={s.fotoAlt ?? ''} widths={[480, 720, 960]} sizes="(max-width: 860px) 0px, 440px" loading="eager" fetchpriority="high" />
-        </figure>
-      )}
+  <PageHero crumbs={crumbs} titulo={h1} lead={s.intro[0]} foto={s.foto} alt={s.fotoAlt ?? ''}>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={linkWhatsapp(s.ctaMsg)} {...ext}><Icon nome="whatsapp" /> Pedir orçamento</a>
     </div>
-  </section>
+  </PageHero>
 
   <section class="section">
     <div class="wrap page">

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import HeroBars from '../components/HeroBars.astro';
+import PageHero from '../components/PageHero.astro';
 import Dado from '../components/Dado.astro';
 import { SITE } from '../data/site.mjs';
 const crumbs = [{ nome: 'Política de privacidade', href: '/politica-de-privacidade/' }];
@@ -11,13 +10,7 @@ const crumbs = [{ nome: 'Política de privacidade', href: '/politica-de-privacid
   descricao="Como a Avalis trata os dados pessoais de quem entra em contato pelo site, em conformidade com a LGPD."
   breadcrumbs={crumbs}
 >
-  <section class="hero hero--compact">
-    <HeroBars />
-    <div class="wrap">
-      <Breadcrumbs itens={crumbs} />
-      <h1>Política de privacidade</h1>
-    </div>
-  </section>
+  <PageHero crumbs={crumbs} titulo={"Política de privacidade"} />
   <section class="section">
     <div class="narrow prose">
       <p>Esta política explica como a {SITE.nomeCompleto} trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>

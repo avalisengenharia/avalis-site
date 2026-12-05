@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import HeroBars from '../components/HeroBars.astro';
+import PageHero from '../components/PageHero.astro';
 import { emCidade, linkWhatsapp, whatsappOk } from '../data/site.mjs';
 
 const crumbs = [{ nome: 'Para advogados', href: '/para-advogados/' }];
@@ -30,17 +29,11 @@ const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
   breadcrumbs={crumbs}
   faq={faq}
 >
-  <section class="hero hero--compact">
-    <HeroBars />
-    <div class="wrap">
-      <Breadcrumbs itens={crumbs} />
-      <h1>Laudos de engenharia para escritórios de advocacia</h1>
-      <p class="lead">Quando o processo depende de um valor ou de uma causa técnica, o laudo faz a diferença. A Avalis atende advogados de direito imobiliário e de família.</p>
-      <div class="hero__actions">
+  <PageHero crumbs={crumbs} titulo={"Laudos de engenharia para escritórios de advocacia"} lead={"Quando o processo depende de um valor ou de uma causa técnica, o laudo faz a diferença. A Avalis atende advogados de direito imobiliário e de família."}>
+    <div class="hero__actions">
         <a class="btn btn--primary" href={linkWhatsapp('Olá! Sou advogado(a) e gostaria de falar sobre um laudo para um caso.')} {...ext}><Icon nome="whatsapp" /> Falar sobre um caso</a>
       </div>
-    </div>
-  </section>
+  </PageHero>
 
   <section class="section">
     <div class="wrap page">
