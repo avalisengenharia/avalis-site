@@ -135,6 +135,8 @@ export const servicos = [
   // ===========================================================================
   {
     slug: 'laudos-tecnicos',
+    foto: 'laudos-tecnicos',
+    fotoAlt: 'Engenheira anotando em prancheta durante uma vistoria técnica',
     nome: 'Laudos técnicos de engenharia',
     h1: 'Laudos técnicos de engenharia{local}',
     seoTitle: 'Laudo Técnico de Engenharia{local}',
@@ -240,6 +242,8 @@ export const servicos = [
   // ---- Spokes de laudos ------------------------------------------------------------
   {
     slug: 'laudo-cautelar-de-vizinhanca',
+    foto: 'laudo-vizinhanca',
+    fotoAlt: 'Casas vizinhas com telhados de telhas cerâmicas, muros e portões, em rua residencial',
     nome: 'Laudo cautelar de vizinhança',
     parent: 'laudos-tecnicos',
     h1: 'Laudo cautelar de vizinhança{local}',
@@ -371,6 +375,8 @@ export const servicos = [
   },
   {
     slug: 'laudo-de-infiltracao',
+    foto: 'laudo-infiltracao',
+    fotoAlt: 'Parede com mancha de infiltração, ferrugem e descascamento da pintura',
     nome: 'Laudo de infiltração',
     parent: 'laudos-tecnicos',
     h1: 'Laudo de infiltração{local}',
