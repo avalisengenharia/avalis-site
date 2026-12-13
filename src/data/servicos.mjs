@@ -70,7 +70,7 @@ export const servicos = [
       {
         titulo: 'Qual é o objetivo da vistoria',
         texto: [
-          'Os dois objetivos principais são identificar os vícios construtivos e preservar as garantias do seu imóvel.',
+          'Os três objetivos principais são identificar os vícios construtivos, verificar a qualidade e a conformidade da construção e preservar as garantias do seu imóvel.',
           'Com as pendências documentadas por escrito, você cobra a correção da construtora com base técnica e não apenas com a sua impressão.',
         ],
       },
