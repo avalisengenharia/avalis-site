@@ -61,10 +61,10 @@ export const servicos = [
         ],
       },
       {
-        titulo: 'Por que uma trinca pode ser mais que uma trinca',
+        titulo: 'Por que um detalhe pequeno pode ser sinal de algo maior',
         texto: [
-          'Um piso trincado parece simples: basta trocar a peça. Mas, às vezes, a trinca é indício de um problema estrutural.',
-          'Quem não tem formação técnica troca o piso e o problema continua lá. Por isso a vistoria precisa de quem sabe interpretar o que vê.',
+          'Uma mancha de umidade no canto da parede parece simples: basta pintar por cima. Mas, às vezes, ela indica uma falha de impermeabilização.',
+          'Quem não tem formação técnica repinta a parede e o problema continua lá. Por isso a vistoria precisa de quem sabe interpretar o que vê.',
         ],
       },
       {
