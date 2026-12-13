@@ -718,8 +718,8 @@ export const servicos = [
     ],
     faq: [
       {
-        q: 'Qual a diferença entre inspeção predial e vistoria?',
-        a: 'A inspeção predial é um check-up geral e completo do edifício. A vistoria costuma ter escopo menor, como a conferência de um imóvel novo.',
+        q: 'Qual a diferença entre inspeção predial e laudo técnico?',
+        a: 'A inspeção predial é um check-up geral e completo do edifício. O laudo técnico costuma ter escopo mais específico, voltado a um problema ou a um sistema da edificação.',
       },
       {
         q: 'Com que frequência devo fazer a inspeção predial?',
@@ -769,10 +769,10 @@ export const servicos = [
       {
         titulo: 'Análise de reformas em unidades',
         texto: [
-          'Quem vai reformar um apartamento precisa apresentar documentos ao condomínio: o projeto, a ART ou RRT do responsável técnico e as informações das intervenções.',
+          'Quem vai reformar um apartamento precisa apresentar documentos ao condomínio: o projeto, a ART ou RRT do responsável técnico, as informações das intervenções e o laudo de reforma.',
           'Antigamente, muita gente reformava sem avisar ninguém. Achava que, por estar dentro de casa, podia mexer em tudo. Só que a estrutura, as prumadas de água e de elétrica são de uso comum.',
           'Hoje há norma para isso, a ABNT NBR 16280. Mesmo em unidade privativa, a obra exige responsável técnico e comunicação ao condomínio.',
-          'O problema: o síndico olha o projeto e não tem como saber se a reforma é segura. A assessoria analisa e orienta se a obra pode ser autorizada.',
+          'O problema: o síndico olha o projeto e não tem como saber se a reforma é segura. A assessoria analisa e orienta se a obra pode ser autorizada. O morador que precisa do laudo também pode contratá-lo: veja o serviço de laudo de reforma.',
         ],
         destaque: true,
       },
@@ -808,19 +808,119 @@ export const servicos = [
       },
       {
         q: 'O que o morador precisa entregar para reformar?',
-        a: 'Em geral, projeto, ART ou RRT do responsável técnico e a descrição das intervenções. O condomínio pode ter regras próprias no regimento interno.',
+        a: 'Em geral, o projeto ou plano de reforma, a ART ou o RRT do responsável técnico, a descrição das intervenções e o laudo de reforma. O condomínio pode ter regras próprias no regimento interno.',
       },
       {
         q: 'Posso contratar só uma análise, sem contrato mensal?',
         a: 'Pode. O atendimento avulso é uma opção, e o contrato mensal é para quem quer apoio contínuo.',
       },
     ],
-    relacionados: ['inspecao-predial', 'laudos-tecnicos'],
+    relacionados: ['laudo-de-reforma', 'inspecao-predial', 'laudos-tecnicos'],
   },
 
   // ===========================================================================
   // 5. LAUDO DE AVALIAÇÃO
   // ===========================================================================
+  // ===========================================================================
+  // LAUDO DE REFORMA — análise técnica ANTES da obra, entregue pelo morador ao condomínio.
+  // Texto pendente de revisão da cliente. Sem preços, prazos ou promessas de autorização.
+  // ===========================================================================
+  {
+    slug: 'laudo-de-reforma',
+    nome: 'Laudo de reforma',
+    h1: 'Laudo de reforma para apartamento e condomínio{local}',
+    seoTitle: 'Laudo de Reforma em Apartamento{local}',
+    seoDescription:
+      'Laudo de reforma para apartamento: análise técnica do plano de reforma por engenheira civil, para apresentar ao condomínio antes de iniciar a obra.',
+    resumo: 'Análise técnica da reforma antes da obra, para o morador apresentar ao condomínio.',
+    icone: 'prancheta',
+    indexavel: true,
+    ctaMsg: 'Olá! Vou reformar meu apartamento e preciso de um laudo de reforma para apresentar ao condomínio. Gostaria de um orçamento.',
+    intro: [
+      'Quem vai reformar um apartamento precisa apresentar documentos ao condomínio antes de começar. Um deles é o laudo de reforma.',
+      'O laudo de reforma é a análise técnica, feita por engenheiro, do que será alterado na unidade e do que isso pode afetar na edificação.',
+    ],
+    blocos: [
+      {
+        titulo: 'O que é o laudo de reforma',
+        texto: [
+          'É um documento técnico elaborado antes da obra. O engenheiro analisa o plano de reforma e avalia como as intervenções se relacionam com a estrutura, as instalações e as áreas comuns.',
+          'O morador entrega o laudo ao condomínio, junto com a documentação da reforma.',
+        ],
+      },
+      {
+        titulo: 'Por que o condomínio pede',
+        texto: [
+          'Mesmo dentro do apartamento, nem tudo é de uso exclusivo. A estrutura e as prumadas de água e de elétrica são de uso comum.',
+          'O síndico olha o projeto e não tem como saber sozinho se a reforma é segura. O laudo dá respaldo técnico para a decisão do condomínio.',
+          'A reforma em edificações também é tratada pela ABNT NBR 16280, que prevê responsável técnico e comunicação ao condomínio.',
+        ],
+      },
+      {
+        titulo: 'Obras que costumam pedir análise técnica',
+        texto: ['A exigência varia de acordo com o regimento interno de cada condomínio.'],
+        lista: [
+          'Demolição de paredes ou abertura de vãos',
+          'Mudança de layout',
+          'Alterações em instalações hidráulicas, elétricas ou de gás',
+          'Reformas em áreas molhadas, como banheiros, cozinhas e áreas de serviço',
+          'Trocas de piso e de revestimentos',
+        ],
+      },
+      {
+        titulo: 'O que o laudo analisa',
+        lista: [
+          'As intervenções previstas no plano de reforma',
+          'A relação das alterações com a estrutura da edificação',
+          'A interferência em prumadas, instalações e áreas comuns',
+          'Cuidados e recomendações para a execução da obra',
+        ],
+      },
+      {
+        titulo: 'Quem contrata',
+        lista: [
+          'Moradores e proprietários que vão reformar a unidade',
+          'Síndicos e conselhos que precisam analisar um pedido de reforma, por meio da assessoria condominial',
+        ],
+      },
+      {
+        titulo: 'O laudo analisa o plano. A execução continua exigindo responsável técnico.',
+        texto: [
+          'O laudo de reforma não substitui o responsável técnico pela obra. O condomínio também pode pedir outros documentos, como o projeto, a ART ou o RRT e a descrição das intervenções.',
+        ],
+        destaque: true,
+      },
+    ],
+    etapas: [
+      { titulo: 'Conversa e documentos', texto: 'Entendemos a reforma pretendida e reunimos o projeto e as informações disponíveis.' },
+      { titulo: 'Análise técnica', texto: 'A engenheira analisa o plano de reforma e, quando necessário, o local.' },
+      { titulo: 'Laudo', texto: 'Documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.' },
+      { titulo: 'Entrega ao condomínio', texto: 'O morador apresenta o laudo ao condomínio, junto com a documentação da reforma.' },
+    ],
+    faq: [
+      {
+        q: 'O laudo de reforma é obrigatório?',
+        a: 'Depende do regimento interno e das exigências de cada condomínio. A ABNT NBR 16280 trata das reformas em edificações e prevê responsável técnico e comunicação ao condomínio.',
+      },
+      {
+        q: 'O laudo de reforma garante que o condomínio vai autorizar a obra?',
+        a: 'Não. A decisão é do condomínio. O laudo oferece a base técnica para essa decisão.',
+      },
+      {
+        q: 'O laudo de reforma substitui a ART ou o RRT?',
+        a: 'Não. O laudo é a análise técnica do plano de reforma. A ART ou o RRT identificam o responsável técnico pela obra. O condomínio pode pedir os dois.',
+      },
+      {
+        q: 'Quando devo fazer o laudo de reforma?',
+        a: 'Antes de iniciar a obra. Ele integra a documentação apresentada ao condomínio para a autorização.',
+      },
+      {
+        q: 'O síndico também pode pedir a análise?',
+        a: 'Sim. O condomínio pode contar com a assessoria condominial para analisar os pedidos de reforma dos moradores.',
+      },
+    ],
+    relacionados: ['assessoria-condominial', 'inspecao-predial', 'laudos-tecnicos'],
+  },
   {
     slug: 'laudo-de-avaliacao-de-imoveis',
     foto: 'avaliacao-imoveis',
@@ -887,8 +987,8 @@ export const servicos = [
     ],
     faq: [
       {
-        q: 'Avaliação de imóvel é o mesmo que vistoria?',
-        a: 'Não. A avaliação determina o valor de mercado. A vistoria e o laudo técnico analisam as condições físicas e os problemas do imóvel.',
+        q: 'Avaliação de imóvel é o mesmo que laudo técnico?',
+        a: 'Não. A avaliação determina o valor de mercado. O laudo técnico analisa as condições físicas e os problemas do imóvel.',
       },
       {
         q: 'A Avalis faz laudos para liberar financiamento em bancos?',

@@ -656,6 +656,9 @@ a.card:hover .card__go {
 .services > :nth-child(5):last-child {
   grid-column: span 3;
 }
+.services > :last-child:nth-child(3n + 1):not(:only-child) {
+  grid-column: 1 / -1;
+}
 .section--navy .card {
   background: rgb(255 255 255 / 0.07);
   border-color: rgb(255 255 255 / 0.08);
