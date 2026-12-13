@@ -16,6 +16,8 @@ const { s } = Astro.props;
 const pai = s.parent ? servicosPorSlug[s.parent] : null;
 const filhos = filhosDe(s.slug);
 const relacionados = (s.relacionados ?? []).map((r) => servicosPorSlug[r]).filter(Boolean);
+// No hub, serviços relacionados com página própria entram junto dos tipos de laudo.
+const extras = filhos.length > 0 ? relacionados.filter((r) => !filhos.includes(r) && !r.parent) : [];
 
 const crumbs = [
   { nome: 'Serviços', href: '/servicos/' },
@@ -68,7 +70,7 @@ const outros = (pai ? [pai, ...filhosDe(pai.slug).filter((f) => f.slug !== s.slu
           <>
             <h2>Tipos de laudo</h2>
             <div class="grid grid--2" style="margin-bottom:2rem">
-              {filhos.map((f) => <ServiceCard servico={f} />)}
+              {[...filhos, ...extras].map((f) => <ServiceCard servico={f} />)}
             </div>
           </>
         )}

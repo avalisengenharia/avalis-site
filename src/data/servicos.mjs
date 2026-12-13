@@ -141,9 +141,9 @@ export const servicos = [
     h1: 'Laudos técnicos de engenharia{local}',
     seoTitle: 'Laudo Técnico de Engenharia{local}',
     seoDescription:
-      'Laudos técnicos de engenharia civil: causa e origem de infiltrações, fissuras e problemas estruturais, laudo de vizinhança e de constatação.',
+      'Laudos técnicos de engenharia civil: causa e origem de infiltrações, fissuras e problemas estruturais, de fachada e de telhado.',
     resumo:
-      'Causa e origem de infiltrações, fissuras e outras patologias. Também laudo de vizinhança e de constatação.',
+      'Causa e origem de infiltrações, fissuras, problemas estruturais e de telhado. Também laudo de constatação.',
     icone: 'prancheta',
     indexavel: true,
     ctaMsg: 'Olá! Preciso de um laudo técnico para o meu imóvel e gostaria de um orçamento.',
@@ -163,7 +163,7 @@ export const servicos = [
       {
         titulo: 'Laudo cautelar de vizinhança',
         texto: [
-          'Registra, com fotos, o estado dos imóveis ao redor antes de uma obra começar. Protege a construtora e os vizinhos.',
+          'Registra, com fotos, o estado dos imóveis ao redor antes de uma obra começar. Protege a construtora e os vizinhos. Tem página própria, pensada para quem vai construir.',
         ],
       },
       {
@@ -240,46 +240,70 @@ export const servicos = [
   },
 
   // ---- Spokes de laudos ------------------------------------------------------------
+  // ===========================================================================
+  // LAUDO CAUTELAR DE VIZINHANÇA — serviço próprio (busca específica, feita por construtoras).
+  // Não tem "parent": aparece como card nas listas de serviços e tem breadcrumb direto.
+  // Conteúdo pendente de revisão da cliente (sem normas citadas de propósito).
+  // ===========================================================================
   {
     slug: 'laudo-cautelar-de-vizinhanca',
     foto: 'laudo-vizinhanca',
     fotoAlt: 'Casas vizinhas com telhados de telhas cerâmicas, muros e portões, em rua residencial',
     nome: 'Laudo cautelar de vizinhança',
-    parent: 'laudos-tecnicos',
     h1: 'Laudo cautelar de vizinhança{local}',
     seoTitle: 'Laudo Cautelar de Vizinhança{local}',
     seoDescription:
-      'Laudo cautelar de vizinhança: registro fotográfico do estado dos imóveis do entorno antes da obra. Proteção para construtoras e proprietários.',
-    resumo: 'Registro do estado dos imóveis do entorno antes de uma obra, para proteger todas as partes.',
+      'Laudo cautelar de vizinhança para construtoras e proprietários: vistoria dos imóveis do entorno antes da obra, com fotos e laudo de engenheira civil.',
+    resumo: 'Registro técnico dos imóveis vizinhos antes da obra. Proteção para construtoras e vizinhos.',
     icone: 'casas',
-    indexavel: false,
-    ctaMsg: 'Olá! Preciso de um laudo cautelar de vizinhança e gostaria de um orçamento.',
+    indexavel: true,
+    ctaMsg: 'Olá! Preciso de um laudo cautelar de vizinhança para uma obra e gostaria de um orçamento.',
     intro: [
-      'Uma construtora vai iniciar um prédio. Antes da primeira escavação, as casas e edifícios ao redor do terreno precisam ser vistoriados.',
-      'O laudo cautelar de vizinhança, também chamado de laudo de vizinhança, faz exatamente isso. Ele registra, com fotos, a condição de cada imóvel vizinho antes da obra.',
+      'Antes da primeira escavação, o estado dos imóveis vizinhos precisa estar registrado. Sem esse registro, qualquer rachadura que aparecer no entorno pode ser atribuída à obra.',
+      'O laudo cautelar de vizinhança, também chamado de vistoria cautelar ou vistoria de vizinhança, faz esse registro. Ele documenta, com fotos e descrição técnica, a condição de cada imóvel antes de a obra começar.',
     ],
     blocos: [
       {
-        titulo: 'Para que serve',
+        titulo: 'O que é o laudo cautelar de vizinhança',
         texto: [
-          'Obras podem gerar vibração, movimentação de solo e outros efeitos no entorno. Se aparecer uma rachadura ou uma infiltração na casa ao lado, surge a pergunta: foi a obra?',
-          'Sem registro prévio, ninguém consegue provar nada. O laudo perpetua a memória de como o imóvel estava antes.',
+          'É um laudo de vistoria feito por engenheiro antes do início de uma obra. Ele descreve cada imóvel do entorno e registra os defeitos que já existem.',
+          'O objetivo é ter uma prova técnica do estado anterior. O laudo não investiga a causa de problemas: ele documenta o que existe naquele momento.',
+        ],
+      },
+      {
+        titulo: 'Por que a construtora precisa dele',
+        texto: [
+          'Demolição, escavação, fundações e movimento de máquinas podem gerar vibração e movimentação do solo. Se surgir uma trinca na casa ao lado, a pergunta é imediata: foi a obra?',
+          'Sem o registro prévio, a construtora não consegue mostrar que a fissura já existia. É comum que defeitos antigos sejam atribuídos à obra. O laudo é a defesa documentada contra reclamações indevidas.',
+        ],
+        lista: [
+          'Defesa técnica contra reclamações de danos que já existiam',
+          'Menos conflito com a vizinhança durante a obra',
+          'Prova organizada para negociações e, se for preciso, para processos',
+          'Base justa para tratar os danos que forem realmente causados pela obra',
         ],
       },
       {
         titulo: 'Protege os dois lados',
         texto: [
-          'A construtora fica protegida contra reclamações de problemas que já existiam. É comum alguém aproveitar a obra para atribuir à construtora um defeito antigo.',
-          'O proprietário vizinho fica protegido porque, se algo for causado pela obra, o laudo mostra como era o imóvel antes.',
+          'O vizinho também é protegido. Se a obra causar algum dano, o laudo mostra como o imóvel estava antes e facilita a reparação.',
         ],
       },
       {
         titulo: 'Quem contrata',
         lista: [
-          'Construtoras e incorporadoras antes de iniciar obras',
-          'Proprietários que vão reformar ou construir e querem se resguardar',
-          'Vizinhos que querem documentar o estado do próprio imóvel',
-          'Condomínios vizinhos a obras',
+          'Construtoras e incorporadoras, antes de iniciar a obra',
+          'Engenheiros e empreiteiros responsáveis por obras e reformas de maior porte',
+          'Proprietários que vão construir ou reformar e querem se resguardar',
+          'Síndicos e condomínios vizinhos a uma obra',
+          'Moradores que querem documentar o estado do próprio imóvel',
+        ],
+      },
+      {
+        titulo: 'Quando fazer',
+        texto: [
+          'O momento certo é antes de qualquer serviço que mexa com o solo ou com a estrutura do terreno, como demolição, escavação e fundações. Depois que a obra começa, não dá mais para provar como o imóvel estava.',
+          'Em obras maiores, também pode ser feita uma vistoria ao final, para comparar o antes e o depois.',
         ],
       },
       {
@@ -292,8 +316,16 @@ export const servicos = [
           'Registro fotográfico organizado por ambiente',
         ],
       },
+      {
+        titulo: 'Registrar não é investigar',
+        texto: [
+          'O laudo cautelar mostra como o imóvel estava. Se depois aparecer um problema e for preciso descobrir por que aconteceu, o caminho é o laudo técnico de causa e origem.',
+        ],
+        destaque: true,
+      },
     ],
     etapas: [
+      { titulo: 'Conversa com a construtora', texto: 'Entendemos o tipo de obra, o terreno e o cronograma.' },
       { titulo: 'Definição do entorno', texto: 'Identificamos quais imóveis precisam ser vistoriados.' },
       { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador.' },
       { titulo: 'Vistoria e fotos', texto: 'Cada imóvel é percorrido e registrado em detalhe.' },
@@ -301,19 +333,35 @@ export const servicos = [
     ],
     faq: [
       {
-        q: 'O laudo de vizinhança é obrigatório?',
-        a: 'Depende da legislação do município e das exigências de cada obra. Mesmo quando não é obrigatório, ele é uma proteção recomendada.',
+        q: 'O que é laudo cautelar de vizinhança?',
+        a: 'É o laudo que registra, antes da obra, o estado dos imóveis vizinhos. Serve de prova técnica do que já existia e protege construtora e vizinhos.',
       },
       {
-        q: 'Vizinho pode recusar a vistoria?',
-        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, registra-se o que for possível observar externamente.',
+        q: 'O laudo cautelar de vizinhança é obrigatório?',
+        a: 'Depende do município e das exigências de cada obra ou contrato. Mesmo quando não é obrigatório, é uma proteção recomendada para a construtora e para os vizinhos.',
       },
       {
-        q: 'Qual a diferença para o laudo de constatação?',
-        a: 'O laudo de vizinhança é um tipo específico, voltado ao entorno de uma obra. O laudo de constatação é mais geral e registra o estado de qualquer imóvel.',
+        q: 'Laudo cautelar e vistoria cautelar são a mesma coisa?',
+        a: 'Na prática, sim. O mercado também usa vistoria de vizinhança e laudo de vizinhança. A vistoria é o trabalho de campo. O laudo é o documento final.',
+      },
+      {
+        q: 'Quem contrata o laudo cautelar de vizinhança?',
+        a: 'Em geral, a construtora ou o proprietário responsável pela obra. Vizinhos e condomínios também podem contratar para documentar o próprio imóvel.',
+      },
+      {
+        q: 'Quantos imóveis precisam ser vistoriados?',
+        a: 'Depende do tipo de obra, do terreno e do porte. O engenheiro define o entorno a vistoriar caso a caso.',
+      },
+      {
+        q: 'O vizinho pode recusar a vistoria?',
+        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, registra-se a recusa e o que for possível observar externamente.',
+      },
+      {
+        q: 'O laudo cautelar descobre a causa de uma rachadura?',
+        a: 'Não. Ele registra o estado do imóvel. Para descobrir a causa de um problema, o serviço é o laudo técnico de causa e origem.',
       },
     ],
-    relacionados: ['laudo-de-constatacao', 'laudos-tecnicos'],
+    relacionados: ['laudos-tecnicos', 'laudo-de-constatacao', 'laudo-estrutural-e-fissuras', 'assessoria-condominial'],
   },
   {
     slug: 'laudo-de-constatacao',
