@@ -339,7 +339,7 @@ export const servicos = [
       },
       {
         q: 'O laudo cautelar de vizinhança é obrigatório?',
-        a: 'Depende do município e das exigências de cada obra ou contrato. Mesmo quando não é obrigatório, é uma proteção recomendada para a construtora e para os vizinhos.',
+        a: 'A vistoria de vizinhança é uma diretriz da ABNT NBR 12722, norma de discriminação de serviços para construção de edifícios. A norma técnica não é lei, mas é a referência do mercado e, na prática, o laudo é tratado como parte essencial da obra. Municípios e contratos também podem exigi-lo.',
       },
       {
         q: 'Laudo cautelar e vistoria cautelar são a mesma coisa?',
