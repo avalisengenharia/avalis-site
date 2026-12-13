@@ -158,6 +158,7 @@ export const servicos = [
         texto: [
           'É o tipo mais completo. A pergunta aqui é: por que isso está acontecendo?',
           'O objetivo é identificar a origem do problema para tratar a raiz e não apenas o sintoma. É assim que se evita gastar várias vezes com o mesmo reparo.',
+          'O laudo também pode indicar de quem é a responsabilidade pelo problema. Isso ajuda a definir quem deve arcar com o reparo.',
         ],
       },
       {
