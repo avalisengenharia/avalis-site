@@ -164,7 +164,7 @@ export const servicos = [
       {
         titulo: 'Laudo cautelar de vizinhança',
         texto: [
-          'Registra, com fotos, o estado dos imóveis ao redor antes de uma obra começar. Protege a construtora e os vizinhos. Tem página própria, pensada para quem vai construir.',
+          'Registra tecnicamente o estado dos imóveis ao redor antes de uma obra começar. Protege a construtora e os vizinhos. Tem página própria, pensada para quem vai construir.',
         ],
       },
       {
@@ -254,7 +254,7 @@ export const servicos = [
     h1: 'Laudo cautelar de vizinhança{local}',
     seoTitle: 'Laudo Cautelar de Vizinhança{local}',
     seoDescription:
-      'Laudo cautelar de vizinhança para construtoras e proprietários: vistoria dos imóveis do entorno antes da obra, com fotos e laudo de engenheira civil.',
+      'Laudo cautelar de vizinhança para construtoras e proprietários: vistoria dos imóveis do entorno antes da obra, com descrição técnica e registro fotográfico por engenheira civil.',
     resumo: 'Registro técnico dos imóveis vizinhos antes da obra. Proteção para construtoras e vizinhos.',
     icone: 'casas',
     indexavel: true,
@@ -268,6 +268,7 @@ export const servicos = [
         titulo: 'O que é o laudo cautelar de vizinhança',
         texto: [
           'É um laudo de vistoria feito por engenheiro antes do início de uma obra. Ele descreve cada imóvel do entorno e registra os defeitos que já existem.',
+          'É um tipo de laudo de constatação: registra o estado de conservação do imóvel antes de uma intervenção.',
           'O objetivo é ter uma prova técnica do estado anterior. O laudo não investiga a causa de problemas: ele documenta o que existe naquele momento.',
           'A prática é orientada pela ABNT NBR 12722 e pela norma de vistoria de vizinhança do IBAPE.',
         ],
@@ -312,11 +313,18 @@ export const servicos = [
         titulo: 'O que o laudo registra',
         lista: [
           'Fissuras, trincas e rachaduras existentes, com localização',
-          'Estado de pisos, paredes, forros e revestimentos',
+          'Estado de conservação de pisos, paredes, forros e revestimentos, descrito tecnicamente',
           'Manifestações de umidade e infiltrações já presentes',
           'Esquadrias, muros e áreas externas',
-          'Registro fotográfico organizado por ambiente',
+          'Registro fotográfico organizado por ambiente, vinculado à descrição técnica',
           'Registro das recusas de vistoria interna, quando houver, formalizado por escrito',
+        ],
+      },
+      {
+        titulo: 'Não é um book de fotos',
+        texto: [
+          'O laudo tem muitas fotografias, porque precisa registrar o imóvel inteiro. Por isso costuma ser extenso.',
+          'Mas as fotos são só uma parte. O documento traz a descrição técnica de cada ambiente, a localização e a classificação das anomalias e as informações do imóvel vistoriado. É esse conteúdo que dá valor de prova ao laudo.',
         ],
       },
       {
@@ -331,7 +339,7 @@ export const servicos = [
       { titulo: 'Conversa com a construtora', texto: 'Entendemos o tipo de obra, o terreno e o cronograma.' },
       { titulo: 'Definição do entorno', texto: 'Identificamos quais imóveis precisam ser vistoriados.' },
       { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador. Se houver recusa, ela é formalizada por escrito.' },
-      { titulo: 'Vistoria e fotos', texto: 'Cada imóvel é percorrido e registrado em detalhe.' },
+      { titulo: 'Vistoria e levantamento técnico', texto: 'Cada imóvel é percorrido, fotografado e descrito tecnicamente em detalhe.' },
       { titulo: 'Entrega do laudo', texto: 'O laudo é entregue ao contratante e fica arquivado como prova do estado anterior.' },
     ],
     faq: [
