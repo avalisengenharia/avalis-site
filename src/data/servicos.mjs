@@ -316,6 +316,7 @@ export const servicos = [
           'Manifestações de umidade e infiltrações já presentes',
           'Esquadrias, muros e áreas externas',
           'Registro fotográfico organizado por ambiente',
+          'Registro das recusas de vistoria interna, quando houver, formalizado por escrito',
         ],
       },
       {
