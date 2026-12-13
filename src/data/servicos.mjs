@@ -260,7 +260,7 @@ export const servicos = [
     indexavel: true,
     ctaMsg: 'Olá! Preciso de um laudo cautelar de vizinhança para uma obra e gostaria de um orçamento.',
     intro: [
-      'Antes da primeira escavação, o estado dos imóveis vizinhos precisa estar registrado. Sem esse registro, qualquer rachadura que aparecer no entorno pode ser atribuída à obra.',
+      'Antes da primeira escavação, o estado dos imóveis vizinhos precisa estar registrado. Esse registro dá segurança a todos os envolvidos caso surja alguma dúvida depois.',
       'O laudo cautelar de vizinhança, também chamado de vistoria cautelar ou vistoria de vizinhança, faz esse registro. Ele documenta, com fotos e descrição técnica, a condição de cada imóvel antes de a obra começar.',
     ],
     blocos: [
@@ -272,22 +272,22 @@ export const servicos = [
         ],
       },
       {
-        titulo: 'Por que a construtora precisa dele',
+        titulo: 'Por que fazer antes da obra',
         texto: [
-          'Demolição, escavação, fundações e movimento de máquinas podem gerar vibração e movimentação do solo. Se surgir uma trinca na casa ao lado, a pergunta é imediata: foi a obra?',
-          'Sem o registro prévio, a construtora não consegue mostrar que a fissura já existia. É comum que defeitos antigos sejam atribuídos à obra. O laudo é a defesa documentada contra reclamações indevidas.',
+          'Demolição, escavação, fundações e movimento de máquinas podem gerar vibração e movimentação do solo. Por isso é importante documentar o estado dos imóveis do entorno antes de começar.',
+          'O laudo cria um registro técnico e imparcial de como cada imóvel estava antes da obra.',
         ],
         lista: [
-          'Defesa técnica contra reclamações de danos que já existiam',
-          'Menos conflito com a vizinhança durante a obra',
-          'Prova organizada para negociações e, se for preciso, para processos',
-          'Base justa para tratar os danos que forem realmente causados pela obra',
+          'Registro técnico e imparcial do estado anterior',
+          'Mais transparência e menos conflito durante a obra',
+          'Base objetiva para tratar eventuais danos',
+          'Documento organizado para negociações e, se for preciso, para processos',
         ],
       },
       {
         titulo: 'Protege os dois lados',
         texto: [
-          'O vizinho também é protegido. Se a obra causar algum dano, o laudo mostra como o imóvel estava antes e facilita a reparação.',
+          'O laudo cautelar protege as duas partes: a construtora e a vizinhança. Para ambas, é a referência técnica de como os imóveis estavam antes da obra.',
         ],
       },
       {
