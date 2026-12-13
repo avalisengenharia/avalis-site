@@ -493,7 +493,7 @@ export const servicos = [
       },
       {
         q: 'O laudo serve para cobrar a construtora ou o vizinho?',
-        a: 'Ele apresenta a causa técnica do problema. Isso fortalece a cobrança. Fale com um advogado sobre o uso jurídico no seu caso.',
+        a: 'De certa forma, sim. O laudo técnico apresenta a causa do problema e pode indicar a responsabilidade por ele, o que fortalece a cobrança. Para o uso jurídico no seu caso, converse também com um advogado.',
       },
     ],
     relacionados: ['laudo-de-fachada-e-telhado', 'laudo-estrutural-e-fissuras', 'laudos-tecnicos'],
