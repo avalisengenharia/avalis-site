@@ -269,6 +269,7 @@ export const servicos = [
         texto: [
           'É um laudo de vistoria feito por engenheiro antes do início de uma obra. Ele descreve cada imóvel do entorno e registra os defeitos que já existem.',
           'O objetivo é ter uma prova técnica do estado anterior. O laudo não investiga a causa de problemas: ele documenta o que existe naquele momento.',
+          'A prática é orientada pela ABNT NBR 12722 e pela norma de vistoria de vizinhança do IBAPE.',
         ],
       },
       {
@@ -339,7 +340,7 @@ export const servicos = [
       },
       {
         q: 'O laudo cautelar de vizinhança é obrigatório?',
-        a: 'A vistoria de vizinhança é uma diretriz da ABNT NBR 12722, norma de discriminação de serviços para construção de edifícios. A norma técnica não é lei, mas é a referência do mercado e, na prática, o laudo é tratado como parte essencial da obra. Municípios e contratos também podem exigi-lo.',
+        a: 'A vistoria de vizinhança é uma diretriz da ABNT NBR 12722, norma de discriminação de serviços para construção de edifícios. O IBAPE, instituto de referência em avaliações e perícias de engenharia, também tem norma própria de vistoria de vizinhança. As normas técnicas não são lei, mas são a referência do mercado e, na prática, o laudo é tratado como parte essencial da obra. Municípios e contratos também podem exigi-lo.',
       },
       {
         q: 'Laudo cautelar e vistoria cautelar são a mesma coisa?',
