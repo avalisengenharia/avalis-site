@@ -17,6 +17,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## Institucional',
     `- [Para advogados](${u('/para-advogados/')})`,
+    `- [Para condomínios](${u('/para-condominios/')})`,
     `- [Sobre](${u('/sobre/')})`,
     `- [Contato](${u('/contato/')})`,
     '',

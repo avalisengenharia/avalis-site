@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import { emCidade, linkWhatsapp, whatsappOk } from '../data/site.mjs';
+
+const crumbs = [{ nome: 'Para condomínios', href: '/para-condominios/' }];
+const msg = 'Olá! Sou síndico(a) e gostaria de conversar sobre o apoio de engenharia para o condomínio.';
+const faq = [
+  {
+    q: 'O que a engenharia faz por um condomínio?',
+    a: 'Apoia o síndico nas decisões técnicas: inspeção das áreas comuns, análise de reformas em unidades, laudos sobre infiltrações, fissuras e fachadas, e orientação sobre o que priorizar.',
+  },
+  {
+    q: 'Preciso esperar aparecer um problema para chamar um engenheiro?',
+    a: 'Não. A inspeção predial é preventiva: ela identifica o que precisa de atenção antes de virar um problema maior. Também é possível manter apoio contínuo por contrato.',
+  },
+  {
+    q: 'Quem contrata a Avalis: o síndico ou a administradora?',
+    a: 'Ambos podem entrar em contato. Em geral, o síndico decide, com o apoio do conselho. Informe no primeiro contato quem será o responsável pelo atendimento.',
+  },
+  {
+    q: 'Vocês analisam reformas feitas pelos moradores?',
+    a: 'Sim. A assessoria analisa a documentação da obra e orienta o síndico sobre a autorização, considerando estrutura, prumadas e áreas de uso comum.',
+  },
+  {
+    q: 'O condomínio vizinho a uma obra pode se proteger?',
+    a: 'Sim. O laudo cautelar de vizinhança registra o estado do condomínio antes da obra começar e serve de referência se surgir alguma reclamação depois.',
+  },
+];
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Base
+  titulo={`Engenharia para Condomínios e Síndicos${emCidade}`}
+  descricao="Engenharia para condomínios: inspeção predial, assessoria ao síndico, análise de reformas em unidades, laudos de infiltração e de fachada e laudo cautelar de vizinhança."
+  breadcrumbs={crumbs}
+  faq={faq}
+>
+  <PageHero crumbs={crumbs} titulo={"Engenharia de confiança para condomínios e síndicos"} lead={"O síndico responde pela conservação e pela segurança do condomínio. A Avalis oferece o respaldo técnico para decidir com segurança."}>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> Falar com a engenheira</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap page">
+      <article class="prose">
+        <h2>Como a Avalis ajuda o condomínio</h2>
+        <ul>
+          <li><strong><a href="/servicos/inspecao-predial/">Inspeção predial:</a></strong> check-up do edifício para identificar o que precisa de manutenção e o que merece prioridade.</li>
+          <li><strong><a href="/servicos/assessoria-condominial/">Assessoria condominial:</a></strong> apoio técnico ao síndico, com análise de reformas em unidades e contrato de apoio contínuo.</li>
+          <li><strong><a href="/servicos/laudos-tecnicos/">Laudos técnicos:</a></strong> causa e origem de infiltrações, fissuras e problemas de fachada e de telhado.</li>
+          <li><strong><a href="/servicos/laudo-cautelar-de-vizinhanca/">Laudo cautelar de vizinhança:</a></strong> registro do estado do prédio antes de uma obra ao lado.</li>
+        </ul>
+
+        <div class="callout">
+          <h2>Por que ter um engenheiro de confiança</h2>
+          <p>O condomínio costuma ter advogado e contabilidade de confiança. Quase nunca tem um engenheiro.</p>
+          <p>Quando surge uma infiltração, uma fissura ou uma reforma duvidosa, a decisão não precisa ser no improviso. O laudo fundamenta a escolha e protege quem decide.</p>
+        </div>
+
+        <h2>Situações comuns</h2>
+        <ul>
+          <li>Infiltração que atinge mais de uma unidade ou as áreas comuns.</li>
+          <li>Fissuras ou desprendimento de revestimento na fachada.</li>
+          <li>Morador que quer reformar e apresentou o projeto ao condomínio.</li>
+          <li>Obra no terreno ao lado, com receio de danos ao edifício.</li>
+          <li>Necessidade de saber o que priorizar na manutenção.</li>
+        </ul>
+
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          <li><div><strong>Conversa com o síndico</strong><span>Entendemos a situação do condomínio e o que precisa ser decidido.</span></div></li>
+          <li><div><strong>Vistoria técnica</strong><span>A engenheira inspeciona o local e registra tudo com fotos e medições.</span></div></li>
+          <li><div><strong>Documento e orientação</strong><span>Você recebe o laudo ou o parecer, com recomendações claras para levar à assembleia ou ao conselho.</span></div></li>
+        </ol>
+
+        <Faq itens={faq} />
+      </article>
+      <aside class="aside" aria-label="Contato">
+        <div class="aside__cta">
+          <h2>Precisa de apoio técnico?</h2>
+          <p>Conte a situação do condomínio. Indicamos o caminho adequado e enviamos a proposta.</p>
+          <a class="btn btn--primary" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CtaBand msg={msg} />
+</Base>
