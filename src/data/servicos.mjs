@@ -639,7 +639,7 @@ export const servicos = [
       },
       {
         q: 'O laudo de fachada é obrigatório?',
-        a: 'Depende do município. Algumas cidades exigem inspeções periódicas. Consulte a legislação local ou pergunte no contato.',
+        a: 'Depende da legislação estadual e municipal: algumas localidades exigem inspeções periódicas. Além disso, a norma técnica da ABNT recomenda que a inspeção de fachada seja feita a cada 3 anos. Consulte a legislação local ou pergunte no contato.',
       },
       {
         q: 'A infiltração vem do telhado ou da fachada?',
