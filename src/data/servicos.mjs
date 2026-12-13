@@ -210,7 +210,7 @@ export const servicos = [
       },
       {
         titulo: 'Laudo',
-        texto: 'Você recebe o documento com o diagnóstico, a causa provável e as recomendações de correção.',
+        texto: 'Você recebe o documento com o diagnóstico da ocorrência e as recomendações de correção.',
       },
     ],
     faq: [
@@ -474,7 +474,7 @@ export const servicos = [
       {
         titulo: 'O que você recebe',
         lista: [
-          'Diagnóstico da causa mais provável',
+          'Diagnóstico da ocorrência',
           'Registro fotográfico e descrição das áreas afetadas',
           'Recomendações de correção na ordem certa',
         ],
