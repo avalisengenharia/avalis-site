@@ -189,7 +189,7 @@ export const servicos = [
         texto: [
           'Pense numa dor de cabeça. Pode ser dengue, enxaqueca ou algo mais sério. O médico não receita nada de imediato: conversa, levanta o histórico e só depois pede exames.',
           'Com o imóvel é igual. Perguntamos quando o problema começou, se piora com chuva, se houve reforma. Essas respostas já descartam hipóteses. Depois vêm as investigações técnicas.',
-          'E o tratamento também precisa ser o correto. Tampar uma fissura com massa comum pode camuflar o sintoma e piorar a situação.',
+          'E o tratamento também precisa ser o correto. Tratar só o que aparece, sem entender a causa, camufla o problema. Sem acompanhar a evolução, ele costuma ser percebido tarde, quando o reparo é maior.',
         ],
         destaque: true,
       },
