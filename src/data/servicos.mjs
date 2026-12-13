@@ -188,9 +188,9 @@ export const servicos = [
       {
         titulo: 'Como o diagnóstico funciona',
         texto: [
-          'Pense numa dor de cabeça. Pode ser dengue, enxaqueca ou algo mais sério. O médico não receita nada de imediato: conversa, levanta o histórico e só depois pede exames.',
-          'Com o imóvel é igual. Perguntamos quando o problema começou, se piora com chuva, se houve reforma. Essas respostas já descartam hipóteses. Depois vêm as investigações técnicas.',
-          'E o tratamento também precisa ser o correto. Tratar só o que aparece, sem entender a causa, camufla o problema. Sem acompanhar a evolução, ele costuma ser percebido tarde, quando o reparo é maior.',
+          'Um bom diagnóstico segue um passo a passo, como uma consulta médica: primeiro se entende o caso, depois se investiga e só então se indica o tratamento.',
+          'Tudo começa pelo histórico: quando o problema surgiu, como evoluiu e o que já foi feito no local. Em seguida vem a vistoria técnica, com registro e medições. Quando necessário, são feitas investigações complementares para confirmar a causa.',
+          'Com a causa definida, o tratamento correto é indicado no laudo. Tratar só o que aparece, sem entender a origem, camufla o problema e atrasa a solução.',
         ],
         destaque: true,
       },
