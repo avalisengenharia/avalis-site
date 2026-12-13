@@ -149,7 +149,7 @@ export const servicos = [
     ctaMsg: 'Olá! Preciso de um laudo técnico para o meu imóvel e gostaria de um orçamento.',
     intro: [
       'Apareceu uma fissura. Surgiu uma infiltração. O revestimento da fachada começou a soltar. Qualquer problema numa construção pode precisar de um laudo técnico.',
-      'O laudo técnico é o documento em que o engenheiro registra o que encontrou, explica por que aconteceu e indica o caminho certo de correção.',
+      'O laudo técnico é o documento em que o engenheiro registra o que encontrou, analisa por que aconteceu e indica as recomendações cabíveis ao caso.',
       'Existem vários tipos de laudo. Cada um responde a uma pergunta diferente.',
     ],
     blocos: [
@@ -210,10 +210,14 @@ export const servicos = [
       },
       {
         titulo: 'Laudo',
-        texto: 'Você recebe o documento com o diagnóstico da ocorrência e as recomendações de correção.',
+        texto: 'Você recebe o documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.',
       },
     ],
     faq: [
+      {
+        q: 'O laudo sempre chega a uma conclusão?',
+        a: 'Nem sempre. Cada caso é um caso. Em alguns, é preciso investigar mais ou acompanhar o problema ao longo do tempo. Nessas situações, o laudo registra o que foi observado e indica o caminho possível.',
+      },
       {
         q: 'Qual a diferença entre laudo técnico e laudo de avaliação?',
         a: 'O laudo técnico investiga problemas e condições da construção. O laudo de avaliação determina o valor de mercado do imóvel. São serviços diferentes.',
@@ -441,8 +445,8 @@ export const servicos = [
     h1: 'Laudo de infiltração{local}',
     seoTitle: 'Laudo de Infiltração{local}',
     seoDescription:
-      'Laudo de infiltração: engenheira civil identifica a origem da umidade e indica a correção certa, evitando reparos repetidos.',
-    resumo: 'Descobrimos a origem da infiltração para corrigir o problema na raiz.',
+      'Laudo de infiltração: engenheira civil analisa a origem da umidade e indica as recomendações de correção cabíveis ao caso.',
+    resumo: 'Análise técnica da origem da infiltração para tratar o problema na raiz.',
     icone: 'gota',
     indexavel: false,
     ctaMsg: 'Olá! Tenho um problema de infiltração e gostaria de um orçamento de laudo.',
@@ -472,21 +476,26 @@ export const servicos = [
         ],
       },
       {
-        titulo: 'O que você recebe',
+        titulo: 'O que o laudo contém',
         lista: [
-          'Diagnóstico da ocorrência',
           'Registro fotográfico e descrição das áreas afetadas',
-          'Recomendações de correção na ordem certa',
+          'Análise técnica da ocorrência',
+          'Conclusões e recomendações, conforme o que a investigação permitir',
+          'Indicação de investigações complementares, quando necessárias',
         ],
       },
     ],
     etapas: [
       { titulo: 'Histórico do problema', texto: 'Levantamos quando e como a infiltração começou.' },
       { titulo: 'Vistoria técnica', texto: 'Inspeção no local e nas áreas relacionadas.' },
-      { titulo: 'Investigação', texto: 'Quando necessário, investigações complementares fecham o diagnóstico.' },
-      { titulo: 'Laudo e recomendações', texto: 'Documento com a causa e a solução indicada.' },
+      { titulo: 'Investigação', texto: 'Quando necessário, são feitas investigações complementares para aprofundar a análise.' },
+      { titulo: 'Laudo e recomendações', texto: 'Documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.' },
     ],
     faq: [
+      {
+        q: 'O laudo sempre chega a uma conclusão?',
+        a: 'Nem sempre. Cada caso é um caso. Em alguns, é preciso investigar mais ou acompanhar o problema ao longo do tempo. Nessas situações, o laudo registra o que foi observado e indica o caminho possível.',
+      },
       {
         q: 'Posso só pintar por cima da mancha?',
         a: 'A pintura esconde a mancha, mas não resolve a origem. A umidade continua e o problema tende a voltar e crescer.',
@@ -507,14 +516,14 @@ export const servicos = [
     h1: 'Laudo estrutural e de fissuras{local}',
     seoTitle: 'Laudo de Fissuras e Trincas{local}',
     seoDescription:
-      'Apareceu uma fissura ou trinca? Laudo técnico para saber a origem e se há relação com problema estrutural. Avaliação por engenheira civil.',
-    resumo: 'Fissuras e trincas podem ser inofensivas ou um alerta. O laudo mostra qual é o caso.',
+      'Apareceu uma fissura ou trinca? Laudo técnico para analisar a origem e a possível relação com problema estrutural. Avaliação por engenheira civil.',
+    resumo: 'Fissuras e trincas podem ser inofensivas ou um alerta. O laudo analisa qual é o caso.',
     icone: 'fissura',
     indexavel: false,
     ctaMsg: 'Olá! Apareceram fissuras no meu imóvel e gostaria de um orçamento de laudo.',
     intro: [
       'Nem toda fissura é grave. Mas algumas são o primeiro sinal de um problema sério.',
-      'O laudo de fissuras identifica a origem e responde à pergunta que importa: isso tem relação com a estrutura?',
+      'O laudo de fissuras analisa a origem e busca responder à pergunta que importa: isso tem relação com a estrutura?',
     ],
     blocos: [
       {
@@ -538,12 +547,12 @@ export const servicos = [
         ],
       },
       {
-        titulo: 'O que o laudo entrega',
+        titulo: 'O que o laudo contém',
         lista: [
-          'Classificação das fissuras observadas',
-          'Hipótese da origem do problema',
-          'Indicação de monitoramento ou reparo, conforme o caso',
           'Registro fotográfico e localização das manifestações',
+          'Classificação das fissuras observadas',
+          'Análise da possível origem do problema',
+          'Indicação de monitoramento, investigação complementar ou reparo, conforme o caso',
         ],
       },
     ],
@@ -551,9 +560,13 @@ export const servicos = [
       { titulo: 'Relato e histórico', texto: 'Entendemos desde quando as fissuras existem e se mudaram.' },
       { titulo: 'Inspeção', texto: 'Mapeamos e registramos as manifestações no imóvel.' },
       { titulo: 'Análise', texto: 'Avaliamos a origem e a possível relação com a estrutura.' },
-      { titulo: 'Laudo', texto: 'Documento com diagnóstico e recomendações.' },
+      { titulo: 'Laudo', texto: 'Documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.' },
     ],
     faq: [
+      {
+        q: 'O laudo sempre chega a uma conclusão?',
+        a: 'Nem sempre. Cada caso é um caso. Em alguns, é preciso investigar mais ou acompanhar o problema ao longo do tempo. Nessas situações, o laudo registra o que foi observado e indica o caminho possível.',
+      },
       {
         q: 'Toda fissura indica problema estrutural?',
         a: 'Não. Muitas têm origem em acabamento, retração ou variação de temperatura. Só a análise técnica diferencia os casos.',
@@ -617,9 +630,13 @@ export const servicos = [
     etapas: [
       { titulo: 'Levantamento inicial', texto: 'Entendemos o histórico e o acesso ao local.' },
       { titulo: 'Inspeção', texto: 'Análise visual e registro fotográfico da fachada e da cobertura.' },
-      { titulo: 'Laudo', texto: 'Diagnóstico, prioridades e recomendações de reparo.' },
+      { titulo: 'Laudo', texto: 'Documento com a análise técnica, as prioridades e as recomendações cabíveis ao caso.' },
     ],
     faq: [
+      {
+        q: 'O laudo sempre chega a uma conclusão?',
+        a: 'Nem sempre. Cada caso é um caso. Em alguns, é preciso investigar mais ou acompanhar o problema ao longo do tempo. Nessas situações, o laudo registra o que foi observado e indica o caminho possível.',
+      },
       {
         q: 'O laudo de fachada é obrigatório?',
         a: 'Depende do município. Algumas cidades exigem inspeções periódicas. Consulte a legislação local ou pergunte no contato.',
@@ -673,7 +690,7 @@ export const servicos = [
         texto: [
           'No laudo de inspeção predial, as irregularidades não aparecem numa lista solta. Cada uma é classificada pela importância.',
           'Isso resolve um problema comum. O síndico ou gestor responsável não tem o olhar técnico para saber o que é urgente e o que pode esperar.',
-          'É comum ver o dinheiro indo para paisagismo e pintura enquanto um problema estrutural sério continua sem solução. O laudo coloca as prioridades na ordem certa.',
+          'É comum ver o dinheiro indo para paisagismo e pintura enquanto um problema estrutural sério continua sem solução. O laudo ajuda a colocar as prioridades em ordem.',
         ],
         destaque: true,
       },
@@ -697,7 +714,7 @@ export const servicos = [
       { titulo: 'Levantamento de documentos', texto: 'Reunimos projetos, manuais e histórico de manutenção disponíveis.' },
       { titulo: 'Vistoria de todos os sistemas', texto: 'Percorremos a edificação e registramos as irregularidades.' },
       { titulo: 'Classificação por prioridade', texto: 'Cada item é ordenado pela importância e pelo risco.' },
-      { titulo: 'Laudo de inspeção', texto: 'Entrega do documento com o plano de prioridades para o gestor.' },
+      { titulo: 'Laudo de inspeção', texto: 'Documento com a classificação das irregularidades e as prioridades de atuação para o gestor.' },
     ],
     faq: [
       {
