@@ -329,7 +329,7 @@ export const servicos = [
     etapas: [
       { titulo: 'Conversa com a construtora', texto: 'Entendemos o tipo de obra, o terreno e o cronograma.' },
       { titulo: 'Definição do entorno', texto: 'Identificamos quais imóveis precisam ser vistoriados.' },
-      { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador.' },
+      { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador. Se houver recusa, ela é formalizada por escrito.' },
       { titulo: 'Vistoria e fotos', texto: 'Cada imóvel é percorrido e registrado em detalhe.' },
       { titulo: 'Entrega do laudo', texto: 'O laudo é entregue ao contratante e fica arquivado como prova do estado anterior.' },
     ],
@@ -356,7 +356,7 @@ export const servicos = [
       },
       {
         q: 'O vizinho pode recusar a vistoria?',
-        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, registra-se a recusa e o que for possível observar externamente.',
+        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, a recusa é registrada por telegrama ou carta registrada, o que comprova a boa-fé da tentativa de vistoria. Também se registra o que for possível observar externamente.',
       },
       {
         q: 'O laudo cautelar descobre a causa de uma rachadura?',
