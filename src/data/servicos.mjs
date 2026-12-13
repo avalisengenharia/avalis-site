@@ -254,7 +254,7 @@ export const servicos = [
     h1: 'Laudo cautelar de vizinhança{local}',
     seoTitle: 'Laudo Cautelar de Vizinhança{local}',
     seoDescription:
-      'Laudo cautelar de vizinhança para construtoras e proprietários: vistoria dos imóveis do entorno antes da obra, com descrição técnica e registro fotográfico por engenheira civil.',
+      'Laudo cautelar de vizinhança para construtoras: vistoria dos imóveis do entorno antes da obra, com descrição técnica e fotos, por engenheira civil.',
     resumo: 'Registro técnico dos imóveis vizinhos antes da obra. Proteção para construtoras e vizinhos.',
     icone: 'casas',
     indexavel: true,
