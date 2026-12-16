@@ -70,7 +70,7 @@ export const servicos = [
       {
         titulo: 'Qual é o objetivo da vistoria',
         texto: [
-          'Os três objetivos principais são identificar os vícios construtivos, verificar a qualidade e a conformidade da construção e preservar as garantias do seu imóvel.',
+          'Os três objetivos principais são identificar os vícios construtivos, verificar a qualidade e a conformidade da construção com as normas vigentes e preservar as garantias do seu imóvel.',
           'Com as pendências documentadas por escrito, você cobra a correção da construtora com base técnica e não apenas com a sua impressão.',
         ],
       },
@@ -274,7 +274,7 @@ export const servicos = [
           'É um laudo de vistoria feito por engenheiro antes do início de uma obra. Ele descreve cada imóvel do entorno e registra os defeitos que já existem.',
           'É um tipo de laudo de constatação: registra o estado de conservação do imóvel antes de uma intervenção.',
           'O objetivo é ter uma prova técnica do estado anterior. O laudo não investiga a causa de problemas: ele documenta o que existe naquele momento.',
-          'A prática é orientada pela ABNT NBR 12722 e pela norma de vistoria de vizinhança do IBAPE.',
+          'A prática é orientada pela ABNT NBR 12722.',
         ],
       },
       {
@@ -310,7 +310,7 @@ export const servicos = [
         titulo: 'Quando fazer',
         texto: [
           'O momento certo é antes de qualquer serviço que mexa com o solo ou com a estrutura do terreno, como demolição, escavação e fundações. Depois que a obra começa, não dá mais para provar como o imóvel estava.',
-          'Em obras maiores, também pode ser feita uma vistoria ao final, para comparar o antes e o depois.',
+          'O laudo de vizinhança é feito no início. Acompanhamento e visitas depois da obra são serviços contratados à parte.',
         ],
       },
       {
@@ -321,7 +321,7 @@ export const servicos = [
           'Manifestações de umidade e infiltrações já presentes',
           'Esquadrias, muros e áreas externas',
           'Registro fotográfico organizado por ambiente, vinculado à descrição técnica',
-          'Registro das recusas de vistoria interna, quando houver, formalizado por escrito',
+          'Registro das recusas de vistoria interna, quando houver',
         ],
       },
       {
@@ -342,7 +342,7 @@ export const servicos = [
     etapas: [
       { titulo: 'Conversa com a construtora', texto: 'Entendemos o tipo de obra, o terreno e o cronograma.' },
       { titulo: 'Definição do entorno', texto: 'Identificamos quais imóveis precisam ser vistoriados.' },
-      { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador. Se houver recusa, ela é formalizada por escrito.' },
+      { titulo: 'Autorização dos vizinhos', texto: 'A vistoria interna depende da autorização de cada proprietário ou morador. Em caso de recusa, é recomendável registrá-la por carta registrada.' },
       { titulo: 'Vistoria e levantamento técnico', texto: 'Cada imóvel é percorrido, fotografado e descrito tecnicamente em detalhe.' },
       { titulo: 'Entrega do laudo', texto: 'O laudo é entregue ao contratante e fica arquivado como prova do estado anterior.' },
     ],
@@ -353,7 +353,7 @@ export const servicos = [
       },
       {
         q: 'O laudo cautelar de vizinhança é obrigatório?',
-        a: 'A vistoria de vizinhança é uma diretriz da ABNT NBR 12722, norma de discriminação de serviços para construção de edifícios. O IBAPE, instituto de referência em avaliações e perícias de engenharia, também tem norma própria de vistoria de vizinhança. As normas técnicas não são lei, mas são a referência do mercado e, na prática, o laudo é tratado como parte essencial da obra. Municípios e contratos também podem exigi-lo.',
+        a: 'A vistoria de vizinhança é uma diretriz da ABNT NBR 12722, norma de discriminação de serviços para construção de edifícios. A norma técnica não é lei, mas é a referência do mercado e, na prática, o laudo é tratado como parte essencial da obra. Municípios e contratos também podem exigi-lo.',
       },
       {
         q: 'Laudo cautelar e vistoria cautelar são a mesma coisa?',
@@ -369,7 +369,7 @@ export const servicos = [
       },
       {
         q: 'O vizinho pode recusar a vistoria?',
-        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, a recusa é registrada por telegrama ou carta registrada, o que comprova a boa-fé da tentativa de vistoria. Também se registra o que for possível observar externamente.',
+        a: 'Sim, a vistoria interna depende de autorização. Nesses casos, recomenda-se registrar a recusa por carta registrada ou telegrama, como precaução que comprova a boa-fé da tentativa. A formalização é opcional e fica a critério do contratante. Também se registra o que for possível observar externamente.',
       },
       {
         q: 'O laudo cautelar descobre a causa de uma rachadura?',
@@ -587,7 +587,7 @@ export const servicos = [
     h1: 'Laudo de fachada e telhado{local}',
     seoTitle: 'Laudo de Fachada e Telhado{local}',
     seoDescription:
-      'Laudo técnico de fachada e telhado: análise de revestimentos, vedações, telhas, calhas e rufos para prevenir infiltrações e acidentes.',
+      'Laudo de fachada e telhado, com drone e termografia quando necessário: análise de revestimentos, vedações, telhas, calhas e rufos.',
     resumo: 'Análise técnica do envelope do edifício: fachada, revestimentos e cobertura.',
     icone: 'fachada',
     indexavel: false,
@@ -621,6 +621,13 @@ export const servicos = [
         ],
       },
       {
+        titulo: 'Inspeção com drone e termografia',
+        texto: [
+          'Em fachadas altas ou de difícil acesso, a inspeção pode contar com imagens aéreas feitas por drone, operado por parceiro com autorização para voo.',
+          'A termografia também pode ser usada para identificar anomalias que nem sempre aparecem a olho nu. Esses recursos são aplicados conforme a necessidade de cada caso.',
+        ],
+      },
+      {
         titulo: 'Quando contratar',
         texto: [
           'Quando há infiltração com origem externa, queda de pedaços de revestimento ou em manutenções preventivas planejadas. Algumas cidades têm exigências próprias para inspeção de fachadas.',
@@ -629,7 +636,7 @@ export const servicos = [
     ],
     etapas: [
       { titulo: 'Levantamento inicial', texto: 'Entendemos o histórico e o acesso ao local.' },
-      { titulo: 'Inspeção', texto: 'Análise visual e registro fotográfico da fachada e da cobertura.' },
+      { titulo: 'Inspeção', texto: 'Análise visual e registro fotográfico da fachada e da cobertura, com drone e termografia quando necessário.' },
       { titulo: 'Laudo', texto: 'Documento com a análise técnica, as prioridades e as recomendações cabíveis ao caso.' },
     ],
     faq: [
@@ -639,7 +646,11 @@ export const servicos = [
       },
       {
         q: 'O laudo de fachada é obrigatório?',
-        a: 'Depende da legislação estadual e municipal: algumas localidades exigem inspeções periódicas. Além disso, a norma técnica da ABNT recomenda que a inspeção de fachada seja feita a cada 3 anos. Consulte a legislação local ou pergunte no contato.',
+        a: 'Depende da legislação estadual e municipal: algumas localidades exigem inspeções periódicas. Além disso, a ABNT NBR 5674 recomenda que a inspeção de fachada seja feita a cada 3 anos. Consulte a legislação local ou pergunte no contato.',
+      },
+      {
+        q: 'Vocês fazem inspeção de fachada com drone?',
+        a: 'Sim. A inspeção com drone é feita por parceiro com autorização para voo e integra o trabalho quando o caso pede.',
       },
       {
         q: 'A infiltração vem do telhado ou da fachada?',
@@ -695,6 +706,13 @@ export const servicos = [
         destaque: true,
       },
       {
+        titulo: 'Termografia e inspeção elétrica',
+        texto: [
+          'A inspeção pode incluir termografia, tanto da fachada quanto das instalações elétricas.',
+          'Uma análise elétrica mais aprofundada exige engenheiro eletricista. A Avalis conduz o trabalho e, quando o caso pede, conta com parceiros especializados.',
+        ],
+      },
+      {
         titulo: 'Para quem a inspeção é mais útil',
         lista: [
           'Síndicos e administradoras de condomínios',
@@ -720,6 +738,10 @@ export const servicos = [
       {
         q: 'Qual a diferença entre inspeção predial e laudo técnico?',
         a: 'A inspeção predial é um check-up geral e completo do edifício. O laudo técnico costuma ter escopo mais específico, voltado a um problema ou a um sistema da edificação.',
+      },
+      {
+        q: 'A inspeção predial inclui a parte elétrica?',
+        a: 'Ela avalia as instalações elétricas prediais. Para uma análise elétrica mais aprofundada, é necessário engenheiro eletricista, e a Avalis conta com parceiros para isso.',
       },
       {
         q: 'Com que frequência devo fazer a inspeção predial?',
@@ -857,8 +879,8 @@ export const servicos = [
         ],
       },
       {
-        titulo: 'Obras que costumam pedir análise técnica',
-        texto: ['A exigência varia de acordo com o regimento interno de cada condomínio.'],
+        titulo: 'Exemplos de reformas que costumam exigir o laudo',
+        texto: ['Cada condomínio define a exigência no regimento interno. Em geral, o laudo é pedido quando a reforma mexe em estrutura, instalações ou áreas molhadas.'],
         lista: [
           'Demolição de paredes ou abertura de vãos',
           'Mudança de layout',
@@ -893,7 +915,7 @@ export const servicos = [
     ],
     etapas: [
       { titulo: 'Conversa e documentos', texto: 'Entendemos a reforma pretendida e reunimos o projeto e as informações disponíveis.' },
-      { titulo: 'Análise técnica', texto: 'A engenheira analisa o plano de reforma e, quando necessário, o local.' },
+      { titulo: 'Análise técnica', texto: 'A engenheira analisa o plano de reforma e, conforme o caso, faz visita ao local.' },
       { titulo: 'Laudo', texto: 'Documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.' },
       { titulo: 'Entrega ao condomínio', texto: 'O morador apresenta o laudo ao condomínio, junto com a documentação da reforma.' },
     ],
@@ -907,8 +929,8 @@ export const servicos = [
         a: 'Não. A decisão é do condomínio. O laudo oferece a base técnica para essa decisão.',
       },
       {
-        q: 'O laudo de reforma substitui a ART ou o RRT?',
-        a: 'Não. O laudo é a análise técnica do plano de reforma. A ART ou o RRT identificam o responsável técnico pela obra. O condomínio pode pedir os dois.',
+        q: 'A Avalis emite ART ou RRT no laudo de reforma?',
+        a: 'Sim. A Avalis emite a ART ou o RRT do laudo. O condomínio também pode pedir a ART ou o RRT do responsável pela execução da obra.',
       },
       {
         q: 'Quando devo fazer o laudo de reforma?',

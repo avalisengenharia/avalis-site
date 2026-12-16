@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import { emCidade, linkWhatsapp, whatsappOk } from '../../data/site.mjs';
+
+const crumbs = [
+  { nome: 'Para advogados', href: '/para-advogados/' },
+  { nome: 'Assistência técnica judicial', href: '/para-advogados/assistencia-tecnica-judicial/' },
+];
+const msg = 'Olá! Sou advogado(a) e preciso de um assistente técnico de engenharia para um processo.';
+const faq = [
+  {
+    q: 'Qual a diferença entre perito judicial e assistente técnico?',
+    a: 'O perito é nomeado pelo juiz e atua de forma imparcial. O assistente técnico é indicado por uma das partes e apoia a parte com análise técnica.',
+  },
+  {
+    q: 'A Avalis também atua como perita judicial?',
+    a: 'Sim. A Avalis realiza perícias judiciais e também presta serviços de assistência técnica judicial.',
+  },
+  {
+    q: 'O parecer do assistente técnico substitui o laudo do perito?',
+    a: 'Não. O laudo é o documento da perícia. O parecer do assistente técnico apresenta a análise técnica da parte e pode contestar ou complementar o laudo.',
+  },
+  {
+    q: 'O que enviar no primeiro contato?',
+    a: 'O número do processo, o objeto da perícia, os prazos em andamento e os documentos disponíveis. Assim o escopo já nasce alinhado ao caso.',
+  },
+];
+const ext = whatsappOk ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Base
+  titulo={`Assistência Técnica Judicial em Engenharia${emCidade}`}
+  descricao="Assistência técnica judicial em perícias de engenharia: acompanhamento da perícia, análise do laudo do perito e parecer técnico para advogados e partes."
+  breadcrumbs={crumbs}
+  faq={faq}
+>
+  <PageHero crumbs={crumbs} titulo={"Assistência técnica judicial em perícias de engenharia"} lead={"Quando o processo depende de uma questão técnica, a parte pode indicar um assistente técnico para acompanhar a perícia. A Avalis atua nesse papel."}>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> Falar sobre um processo</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap page">
+      <article class="prose">
+        <h2>O que é a assistência técnica judicial</h2>
+        <p>Em processos com questões de engenharia, o juiz nomeia um perito para analisar o caso. A parte pode indicar um assistente técnico de sua confiança.</p>
+        <p>O assistente técnico acompanha a perícia e analisa o trabalho do perito sob o ponto de vista técnico. Ele dá ao advogado a base para discutir os pontos técnicos do processo.</p>
+
+        <h2>O que o assistente técnico faz</h2>
+        <ul>
+          <li>Acompanha a vistoria e as diligências da perícia.</li>
+          <li>Analisa o laudo do perito.</li>
+          <li>Elabora parecer técnico, conforme o caso.</li>
+          <li>Apoia o advogado nos pontos técnicos, como a formulação de quesitos.</li>
+        </ul>
+
+        <div class="callout">
+          <h2>Perito e assistente técnico</h2>
+          <p>O perito é nomeado pelo juiz e atua de forma imparcial. O assistente técnico é indicado pela parte e apoia a parte.</p>
+          <p>A Avalis realiza perícias judiciais e presta assistência técnica judicial.</p>
+        </div>
+
+        <h2>Em quais casos faz sentido</h2>
+        <ul>
+          <li>Vícios construtivos e infiltrações.</li>
+          <li>Conflitos de vizinhança e danos atribuídos a obras.</li>
+          <li>Questões de avaliação de imóveis, como leilão, inventário e desapropriação.</li>
+          <li>Reformas e problemas em condomínios.</li>
+        </ul>
+
+        <h2>Como trabalhamos</h2>
+        <ol class="steps">
+          <li><div><strong>Análise do caso</strong><span>Entendemos o processo, o objeto da perícia e os pontos técnicos em discussão.</span></div></li>
+          <li><div><strong>Acompanhamento da perícia</strong><span>Participamos da vistoria e das diligências, conforme o caso.</span></div></li>
+          <li><div><strong>Parecer técnico</strong><span>Documento com a análise técnica, as conclusões e as recomendações cabíveis ao caso.</span></div></li>
+        </ol>
+        <p>
+          Veja também <a href="/para-advogados/">laudos de engenharia para escritórios de advocacia</a> e
+          <a href="/servicos/laudos-tecnicos/">laudos técnicos de engenharia</a>.
+        </p>
+
+        <Faq itens={faq} />
+      </article>
+      <aside class="aside" aria-label="Contato">
+        <div class="aside__cta">
+          <h2>Tem um processo em andamento?</h2>
+          <p>Informe o número do processo e o objeto da perícia. Retornamos com a proposta de escopo.</p>
+          <a class="btn btn--primary" href={linkWhatsapp(msg)} {...ext}><Icon nome="whatsapp" /> WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CtaBand msg={msg} />
+</Base>
